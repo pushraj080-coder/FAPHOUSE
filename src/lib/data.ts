@@ -1,4 +1,4 @@
-import type { Card, User, Order, ConversionRates, Currency, PaymentRequest } from './types';
+import type { Card, User, Order, ConversionRates, Currency, PaymentRequest, Notification } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const cardImages = PlaceHolderImages.filter(img => img.id.startsWith('card-image-'));
@@ -111,6 +111,33 @@ export const mockPaymentRequests: PaymentRequest[] = [
     date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
   },
 ];
+
+export const mockNotifications: Notification[] = [
+    {
+        id: 'notif-1',
+        userId: 'user-2',
+        title: "Payment Approved",
+        description: "Your deposit of $100 has been approved.",
+        date: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+        read: false,
+    },
+    {
+        id: 'notif-2',
+        userId: 'user-2',
+        title: "New Card Opened",
+        description: "You have opened Exclusive Card #5.",
+        date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+        read: false,
+    },
+    {
+        id: 'notif-3',
+        userId: 'user-2',
+        title: "Payment Rejected",
+        description: "Your deposit of $50 has been rejected.",
+        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+        read: true,
+    }
+]
 
 export const currencies: Currency[] = [
     { code: 'USD', name: 'US Dollar', symbol: '$' },

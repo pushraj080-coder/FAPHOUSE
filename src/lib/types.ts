@@ -29,7 +29,7 @@ export type Order = {
 };
 
 export type PaymentRequest = {
-  id: string;
+  id:string;
   user: User;
   amount: number;
   type: 'Crypto Transfer' | 'Gift Card';
@@ -46,4 +46,13 @@ export type Currency = {
 
 export type ConversionRates = {
   [key in Currency['code']]: number;
+};
+
+export type Notification = {
+  id: string;
+  userId: string;
+  title: string;
+  description: string;
+  date: Date;
+  read: boolean;
 };

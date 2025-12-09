@@ -21,7 +21,7 @@ import { useAdminData } from '@/contexts/admin-data-context';
 import { ClientFormattedDate } from '@/components/client-formatted-date';
 
 export function PaymentConfirmationTable() {
-  const { requests, updateRequest, approveRequest } = useAdminData();
+  const { requests, updateRequest, approveRequest, addNotification } = useAdminData();
   const { convertPrice } = useCurrency();
   const { toast } = useToast();
 
@@ -37,6 +37,11 @@ export function PaymentConfirmationTable() {
     const request = requests.find(r => r.id === id);
     if(request) {
       updateRequest({ ...request, status: 'rejected' });
+      addNotification({
+        userId: request.user.id,
+        title: 'Payment Rejected',
+        description: `Your deposit of $${request.amount.toFixed(2)} was rejected.`,
+      });
        toast({
         title: `Payment Failed`,
         description: `The payment request has been rejected.`,
@@ -107,7 +112,7 @@ export function PaymentConfirmationTable() {
                         </div>
                       </DialogContent>
                     </Dialog>
-                    <Button
+                     <Button
                       size="icon"
                       variant="outline"
                       className="mr-2 text-green-500 hover:bg-green-500/10"
