@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { mockOrders } from '@/lib/data';
+import { getMockOrders } from '@/lib/data';
 import type { Order } from '@/lib/types';
 import { useCurrency } from '@/contexts/currency-context';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -12,11 +12,15 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>(mockOrders);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [isCardOpen, setIsCardOpen] = useState(false);
   const [openedCardImage, setOpenedCardImage] = useState(PlaceHolderImages.find(img => img.id === 'card-opened-image'));
   const { convertPrice } = useCurrency();
   const router = useRouter();
+
+  useEffect(() => {
+    setOrders(getMockOrders());
+  }, []);
 
   const handleOpenCard = (orderId: string) => {
     // In a real app, this would be a server action.

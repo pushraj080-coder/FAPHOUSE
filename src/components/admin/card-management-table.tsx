@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Table,
@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useCurrency } from "@/contexts/currency-context";
-import { mockCards } from '@/lib/data';
+import { getMockCards } from '@/lib/data';
 import type { Card as CardType } from '@/lib/types';
 import { MoreHorizontal, UploadCloud, X } from 'lucide-react';
 import {
@@ -30,13 +30,17 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 export function CardManagementTable() {
-  const [cards, setCards] = useState<CardType[]>(mockCards);
+  const [cards, setCards] = useState<CardType[]>([]);
   const { convertPrice } = useCurrency();
   const [editingCard, setEditingCard] = useState<CardType | null>(null);
   const { toast } = useToast();
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    setCards(getMockCards());
+  }, []);
 
   const handleEditClick = (card: CardType) => {
     setEditingCard(card);

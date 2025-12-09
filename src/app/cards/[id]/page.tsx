@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -7,20 +7,29 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useCurrency } from '@/contexts/currency-context';
 import { useAuth } from '@/hooks/use-auth.tsx';
-import { mockCards } from '@/lib/data';
+import { getMockCards } from '@/lib/data';
+import type { Card as CardType } from '@/lib/types';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import Link from 'next/link';
 
 export default function CardPurchasePage({ params }: { params: { id: string } }) {
-  const card = mockCards.find((c) => c.id === params.id);
+  const [card, setCard] = useState<CardType | undefined>(undefined);
   const [quantity, setQuantity] = useState(1);
   const { toast } = useToast();
   const router = useRouter();
   const { convertPrice, currency } = useCurrency();
   const { user } = useAuth();
 
+  useEffect(() => {
+    const allCards = getMockCards();
+    const foundCard = allCards.find((c) => c.id === params.id);
+    setCard(foundCard);
+  }, [params.id]);
+
   if (!card) {
-    notFound();
+    // Render a loading state or return null until the card is found.
+    // Or handle notFound() after a timeout if desired.
+    return <div>Loading...</div>; // Or a skeleton loader
   }
 
   const totalPriceUSD = card.priceUSD * quantity;
@@ -72,7 +81,7 @@ export default function CardPurchasePage({ params }: { params: { id: string } })
           </Link>
         </Button>
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          <div className="aspect-video relative rounded-lg overflow-hidden border shadow-lg">
+          <div className="aspect-video relative rounded-lg overflow-hidden border shadow-lg shadow-primary/20">
             <Image
               src={card.imageUrl}
               alt={card.title}
