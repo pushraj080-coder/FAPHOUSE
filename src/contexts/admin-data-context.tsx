@@ -54,13 +54,34 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
   }
 }
 
+// Function to strip image data before saving to localStorage
+const getCardsForStorage = (cards: Card[]) => {
+  return cards.map(card => {
+    // If image is a large data URI, don't save it.
+    if (card.imageUrl.startsWith('data:image')) {
+      const { imageUrl, ...rest } = card;
+      return {...rest, imageUrl: ''}; // Store with an empty image URL
+    }
+    return card;
+  });
+};
+
+
 export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
 
   useEffect(() => {
-    // Only set initial mock data if it doesn't exist to avoid overwriting on every load.
+    const initialUsers = getFromLocalStorage('users', mockUsers);
+    const initialRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
+    const initialCards = getFromLocalStorage('cards', getMockCards());
+    
+    setUsers(initialUsers);
+    setRequests(initialRequests);
+    setCards(initialCards);
+
+    // Only set initial mock data if it doesn't exist to avoid overwriting.
     if (!window.localStorage.getItem('users')) {
       setInLocalStorage('users', mockUsers);
     }
@@ -68,13 +89,8 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       setInLocalStorage('paymentRequests', mockPaymentRequests);
     }
     if (!window.localStorage.getItem('cards')) {
-      // We only store cards initially. Further updates are in-memory.
-      setInLocalStorage('cards', getMockCards());
+      setInLocalStorage('cards', getCardsForStorage(getMockCards()));
     }
-    
-    setUsers(getFromLocalStorage('users', mockUsers));
-    setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
-    setCards(getFromLocalStorage('cards', getMockCards()));
   }, []);
 
   const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
@@ -138,7 +154,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
         id: `card-${Date.now()}-${Math.random()}`
       };
       const newCards = [newCard, ...prevCards];
-      // Do not write to local storage here to avoid quota errors on image uploads
+      setInLocalStorage('cards', getCardsForStorage(newCards));
       return newCards;
     });
   }, []);
@@ -146,7 +162,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const updateCard = useCallback((updatedCard: Card) => {
     setCards((prevCards) => {
       const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
-      // Do not write to local storage here to avoid quota errors
+      setInLocalStorage('cards', getCardsForStorage(newCards));
       return newCards;
     });
   }, []);
@@ -154,7 +170,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const deleteCard = useCallback((cardId: string) => {
     setCards((prevCards) => {
       const newCards = prevCards.filter((c) => c.id !== cardId);
-      // Do not write to local storage here to avoid quota errors
+      setInLocalStorage('cards', getCardsForStorage(newCards));
       return newCards;
     });
   }, []);
