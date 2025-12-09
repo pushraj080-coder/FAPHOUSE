@@ -20,7 +20,7 @@ export default {
         body: ['Poppins', 'sans-serif'],
         headline: ['Caveat', 'cursive'],
         display: ['Goldman', 'sans-serif'],
-        tech: ['Orbitron', 'sans-serif'],
+        'science-gothic': ['"Science Gothic"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
