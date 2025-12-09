@@ -57,29 +57,27 @@ export const mockUsers: User[] = [
   }
 ];
 
-export const getMockOrders: () => Order[] = () => {
-    const mockCards = getMockCards();
-    return [
-      {
-        id: 'order-1',
-        card: mockCards[0],
-        quantity: 1,
-        purchasePrice: 135,
-        purchaseCurrency: 'USD',
-        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
-        status: 'opened',
-      },
-      {
-        id: 'order-2',
-        card: mockCards[4],
-        quantity: 2,
-        purchasePrice: 72,
-        purchaseCurrency: 'USD',
-        date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
-        status: 'new',
-      },
-    ];
-};
+const mockCardsData = getMockCards();
+export const mockOrders: Order[] = [
+  {
+    id: 'order-1',
+    card: mockCardsData[0],
+    quantity: 1,
+    purchasePrice: 135,
+    purchaseCurrency: 'USD',
+    date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+    status: 'opened',
+  },
+  {
+    id: 'order-2',
+    card: mockCardsData[4],
+    quantity: 2,
+    purchasePrice: 72,
+    purchaseCurrency: 'USD',
+    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+    status: 'new',
+  },
+];
 
 
 export const mockPaymentRequests: PaymentRequest[] = [

@@ -1,6 +1,6 @@
 'use client';
-import { mockPaymentRequests, mockUsers, getMockCards, mockNotifications } from '@/lib/data';
-import type { PaymentRequest, User, Card, Notification } from '@/lib/types';
+import { mockPaymentRequests, mockUsers, getMockCards, mockNotifications, mockOrders } from '@/lib/data';
+import type { PaymentRequest, User, Card, Notification, Order } from '@/lib/types';
 import { createContext, useContext, useState, type ReactNode, useEffect, useCallback, useMemo } from 'react';
 
 export type AdminDataContextType = {
@@ -8,6 +8,7 @@ export type AdminDataContextType = {
   requests: PaymentRequest[];
   cards: Card[];
   notifications: Notification[];
+  orders: Order[];
   updateUser: (user: Partial<User> & { id: string }) => void;
   deleteUser: (userId: string) => void;
   updateRequest: (request: PaymentRequest) => void;
@@ -18,6 +19,7 @@ export type AdminDataContextType = {
   deleteCard: (cardId: string) => void;
   addNotification: (notification: Omit<Notification, 'id' | 'date' | 'read'>) => void;
   markNotificationAsRead: (notificationId: string) => void;
+  updateOrder: (order: Order) => void;
 };
 
 const AdminDataContext = createContext<AdminDataContextType | undefined>(undefined);
@@ -77,6 +79,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [cards, setCards] = useState<Card[]>([]);
   const [sessionCards, setSessionCards] = useState<Map<string, Card>>(new Map());
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
     // Load initial data from localStorage or fallback to mock data
@@ -85,6 +88,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     const storedCards = getFromLocalStorage('cards', getMockCards());
     setCards(storedCards.map(c => c.imageUrl === 'local-storage-stripped' ? {...c, imageUrl: ''} : c));
     setNotifications(getFromLocalStorage('notifications', mockNotifications));
+    setOrders(getFromLocalStorage('orders', mockOrders));
 
     // If localStorage is empty, populate it with mock data
     if (window.localStorage.getItem('users') === null) {
@@ -98,6 +102,9 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     }
     if (window.localStorage.getItem('notifications') === null) {
       setInLocalStorage('notifications', mockNotifications);
+    }
+    if (window.localStorage.getItem('orders') === null) {
+      setInLocalStorage('orders', mockOrders);
     }
   }, []);
 
@@ -234,12 +241,21 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     return Array.from(cardMap.values()).sort((a,b) => (b.id > a.id ? 1 : -1));
   }, [cards, sessionCards]);
 
+  const updateOrder = useCallback((updatedOrder: Order) => {
+    setOrders((prevOrders) => {
+      const newOrders = prevOrders.map((o) => (o.id === updatedOrder.id ? updatedOrder : o));
+      setInLocalStorage('orders', newOrders);
+      return newOrders;
+    });
+  }, []);
+
 
   const value = useMemo(() => ({ 
     users, 
     requests, 
     cards: combinedCards, 
     notifications,
+    orders,
     updateUser, 
     deleteUser, 
     updateRequest, 
@@ -249,8 +265,9 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     updateCard,
     deleteCard,
     addNotification,
-    markNotificationAsRead
-  }), [users, requests, combinedCards, notifications, updateUser, deleteUser, updateRequest, approveRequest, addRequest, addCard, updateCard, deleteCard, addNotification, markNotificationAsRead]);
+    markNotificationAsRead,
+    updateOrder,
+  }), [users, requests, combinedCards, notifications, orders, updateUser, deleteUser, updateRequest, approveRequest, addRequest, addCard, updateCard, deleteCard, addNotification, markNotificationAsRead, updateOrder]);
 
   return (
     <AdminDataContext.Provider value={value}>

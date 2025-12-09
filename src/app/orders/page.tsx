@@ -1,32 +1,25 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { getMockOrders } from '@/lib/data';
 import type { Order } from '@/lib/types';
 import { useCurrency } from '@/contexts/currency-context';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { useAdminData } from '@/contexts/admin-data-context';
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const { orders, updateOrder } = useAdminData();
   const [isCardOpen, setIsCardOpen] = useState(false);
   const [openedCardImage, setOpenedCardImage] = useState(PlaceHolderImages.find(img => img.id === 'card-opened-image'));
   const { convertPrice } = useCurrency();
   const router = useRouter();
 
-  useEffect(() => {
-    setOrders(getMockOrders());
-  }, []);
-
-  const handleOpenCard = (orderId: string) => {
-    // In a real app, this would be a server action.
-    setOrders(prevOrders =>
-      prevOrders.map(o => (o.id === orderId ? { ...o, status: 'opened' } : o))
-    );
+  const handleOpenCard = (order: Order) => {
+    updateOrder({ ...order, status: 'opened' });
     setIsCardOpen(true);
   };
   
@@ -67,7 +60,7 @@ export default function OrdersPage() {
                 </CardContent>
                 <CardFooter>
                   {order.status === 'new' ? (
-                    <Button className="w-full" onClick={() => handleOpenCard(order.id)}>Open</Button>
+                    <Button className="w-full" onClick={() => handleOpenCard(order)}>Open</Button>
                   ) : (
                     <Button variant="secondary" className="w-full" onClick={handleShowCard}>Show</Button>
                   )}
