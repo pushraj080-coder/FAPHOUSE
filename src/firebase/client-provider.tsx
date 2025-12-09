@@ -15,8 +15,9 @@ export const FirebaseClientProvider = ({
   const [firebaseContext, setFirebaseContext] = useState<FirebaseContextValue | null>(null);
 
   useEffect(() => {
-    const { firebaseApp, firestore, auth } = initializeFirebase();
-    setFirebaseContext({ firebaseApp, firestore, auth });
+    // Initialize Firebase on the client side
+    const context = initializeFirebase();
+    setFirebaseContext(context);
   }, []);
   
   if (!firebaseContext) {
