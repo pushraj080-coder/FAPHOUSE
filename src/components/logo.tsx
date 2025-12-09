@@ -13,7 +13,7 @@ export function Logo() {
           alt="Company Logo"
           width={40}
           height={40}
-          className="rounded-full"
+          className=""
           data-ai-hint={logoImage.imageHint}
         />
       )}
