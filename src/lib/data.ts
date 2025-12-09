@@ -19,7 +19,7 @@ export const mockUsers: User[] = [
     id: 'user-1',
     name: 'Pushraj',
     email: 'pushraj080@gmail.com',
-    avatarUrl: PlaceHolderImages.find(img => img.id === 'user-avatar-1')?.imageUrl || `https://picsum.photos/seed/avatar1/100/100`,
+    avatarUrl: 'https://images.unsplash.com/photo-1657331017197-061601b1de71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc2NTIyMTkxNXww&ixlib=rb-4.1.0&q=80&w=1080',
     bio: 'Digital collector and enthusiast. Trading the rarest cards in the digital world.',
     balance: 3405,
     isAdmin: true,

@@ -66,8 +66,8 @@ export default function ProfilePage() {
           <CardHeader>
             <div className="flex items-center space-x-4">
               <Avatar className="h-24 w-24 border-2 border-primary">
-                <AvatarImage src={avatar} alt={user.name} />
-                <AvatarFallback className="text-3xl">{getInitials(user.name)}</AvatarFallback>
+                <AvatarImage src={avatar} alt={name} />
+                <AvatarFallback className="text-3xl">{getInitials(name)}</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
                 <CardTitle className="text-3xl font-headline text-primary">{name}</CardTitle>
