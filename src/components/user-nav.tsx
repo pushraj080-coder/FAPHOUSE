@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from './ui/button';
 import { useAuth } from '@/hooks/use-auth.tsx';
-import { CreditCard, LogOut, Settings, User as UserIcon, Shield } from 'lucide-react';
+import { CreditCard, LogOut, Settings, User as UserIcon, Shield, Bell } from 'lucide-react';
 
 export function UserNav() {
   const { user } = useAuth();
@@ -59,6 +59,12 @@ export function UserNav() {
              <Link href="/orders">
               <CreditCard className="mr-2 h-4 w-4" />
               <span>My Orders</span>
+            </Link>
+          </DropdownMenuItem>
+           <DropdownMenuItem asChild>
+             <Link href="/notifications">
+              <Bell className="mr-2 h-4 w-4" />
+              <span>Notifications</span>
             </Link>
           </DropdownMenuItem>
            <DropdownMenuItem asChild>
