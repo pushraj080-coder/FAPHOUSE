@@ -2,7 +2,7 @@ import { Instagram } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t py-6 md:px-8 md:py-0">
+    <footer className="border-t py-6 md:px-8 md:py-0 animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
       <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
         <p className="text-balance text-center text-sm leading-loose text-muted-foreground">
           Need help? Contact our support team on Instagram.

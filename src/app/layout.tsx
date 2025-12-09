@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { CurrencyProvider } from '@/contexts/currency-context';
 import { Footer } from '@/components/layout/footer';
+import { Header } from '@/components/layout/header';
 
 export const metadata: Metadata = {
   title: 'CardTrade',
@@ -32,6 +33,7 @@ export default function RootLayout({
       >
         <CurrencyProvider>
           <div className="relative flex min-h-screen flex-col">
+            <Header />
             <div className="flex-1">{children}</div>
             <Footer />
           </div>

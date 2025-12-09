@@ -5,16 +5,24 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCurrency } from '@/contexts/currency-context';
 import type { Card as CardType } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 interface CardItemProps {
   card: CardType;
+  index: number;
 }
 
-export function CardItem({ card }: CardItemProps) {
+export function CardItem({ card, index }: CardItemProps) {
   const { convertPrice } = useCurrency();
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1">
+    <Card 
+      className={cn(
+        "flex flex-col overflow-hidden transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1",
+        "animate-in fade-in slide-in-from-top-4"
+      )}
+      style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'backwards' }}
+    >
       <CardHeader className="p-0">
         <div className="aspect-video relative">
           <Image
