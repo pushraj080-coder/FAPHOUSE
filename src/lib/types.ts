@@ -6,6 +6,7 @@ export type User = {
   bio: string;
   balance: number;
   isAdmin: boolean;
+  status: 'active' | 'blocked';
 };
 
 export type Card = {

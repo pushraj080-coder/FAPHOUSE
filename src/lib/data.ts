@@ -23,6 +23,7 @@ export const mockUsers: User[] = [
     bio: 'Digital collector and enthusiast. Trading the rarest cards in the digital world.',
     balance: 3405,
     isAdmin: true,
+    status: 'active',
   },
   {
     id: 'user-2',
@@ -32,6 +33,7 @@ export const mockUsers: User[] = [
     bio: 'Loves collecting digital art.',
     balance: 150.75,
     isAdmin: false,
+    status: 'active',
   },
   {
     id: 'user-3',
@@ -41,6 +43,7 @@ export const mockUsers: User[] = [
     bio: 'Card game champion.',
     balance: 850.00,
     isAdmin: false,
+    status: 'blocked',
   },
   {
     id: 'user-4',
@@ -50,6 +53,7 @@ export const mockUsers: User[] = [
     bio: 'Just getting started with collecting.',
     balance: 25.50,
     isAdmin: false,
+    status: 'active',
   }
 ];
 
