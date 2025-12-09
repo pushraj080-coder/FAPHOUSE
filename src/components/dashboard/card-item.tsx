@@ -18,7 +18,7 @@ export function CardItem({ card, index }: CardItemProps) {
   return (
     <Card 
       className={cn(
-        "flex flex-col overflow-hidden transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-primary/20",
+        "flex flex-col overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg",
         "animate-in fade-in slide-in-from-top-4"
       )}
       style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'backwards' }}
