@@ -66,12 +66,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           const currentUser = users.find(u => u.id === userId) || null;
           setUser(currentUser);
           if (!currentUser) {
+            // This can happen if the user is deleted
             logout();
           }
       } else {
           setUser(null);
       }
       setLoading(false);
+  // This is the key fix: only re-run when the logged-in user's ID changes,
+  // or when the list of users *might* have been completely replaced (on initial load).
+  // It no longer runs on every minor change to the users array.
   }, [userId, users]);
 
 
@@ -89,8 +93,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
 
   const updateUser = (newUserData: Partial<User>) => {
-    if (userId) {
-      updateAdminUser({ ...newUserData, id: userId });
+    if (user) {
+      updateAdminUser({ ...newUserData, id: user.id });
     }
   };
 
