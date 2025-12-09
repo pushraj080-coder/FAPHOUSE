@@ -2,7 +2,6 @@
 import { useState, useContext, createContext, type ReactNode, useEffect } from 'react';
 import { mockUsers } from '@/lib/data';
 import type { User } from '@/lib/types';
-import { useUser } from '@/firebase';
 
 type AuthContextType = {
   user: User | null;
@@ -26,7 +25,7 @@ const getInitialUser = (): User | null => {
       window.localStorage.setItem('user', JSON.stringify(initialUser));
       return initialUser;
     }
-
+    
     return null;
 
   } catch (error) {
@@ -39,7 +38,6 @@ const getInitialUser = (): User | null => {
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
-  const { user: firebaseUser, loading: firebaseLoading } = useUser();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -47,32 +45,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setUser(getInitialUser());
     setLoading(false);
   }, []);
-
-  useEffect(() => {
-    if(!firebaseLoading && firebaseUser && user?.id !== firebaseUser.uid) {
-       // A real app would fetch profile from Firestore here
-       // For now, we'll find a mock user or create a new one.
-       const existingUser = mockUsers.find(u => u.email === firebaseUser.email);
-       if (existingUser) {
-         setUser(existingUser);
-       } else {
-         const newUser: User = {
-           id: firebaseUser.uid,
-           name: firebaseUser.displayName || 'New User',
-           email: firebaseUser.email || '',
-           avatarUrl: firebaseUser.photoURL || `https://picsum.photos/seed/${firebaseUser.uid}/100/100`,
-           bio: 'New user profile.',
-           balance: 0,
-           isAdmin: false, // Default to non-admin
-         };
-         setUser(newUser);
-       }
-    } else if (!firebaseLoading && !firebaseUser && user) {
-        // User logged out, but we still have a local user. Clear it.
-        setUser(null);
-    }
-  }, [firebaseUser, firebaseLoading]);
-
 
   const updateUser = (newUserData: Partial<User>) => {
     if (user) {
@@ -101,7 +73,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const value = {
     user,
-    loading: loading || firebaseLoading,
+    loading,
     updateUser,
   };
 
