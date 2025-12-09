@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -13,26 +12,12 @@ import { useToast } from '@/hooks/use-toast';
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
   const { toast } = useToast();
-  
-  const [name, setName] = useState(user?.name || '');
-  const [avatar, setAvatar] = useState(user?.avatarUrl);
-  const [bio, setBio] = useState(user?.bio || '');
-
-  useEffect(() => {
-    if (user) {
-      setName(user.name);
-      setAvatar(user.avatarUrl);
-      setBio(user.bio || '');
-    }
-  }, [user]);
 
   if (!user) {
     return (
-      <>
-        <main className="container mx-auto px-4 py-8">
-          <p>Please log in to view your profile.</p>
-        </main>
-      </>
+      <main className="container mx-auto px-4 py-8">
+        <p>Please log in to view your profile.</p>
+      </main>
     );
   }
 
@@ -44,15 +29,21 @@ export default function ProfilePage() {
     if (e.target.files && e.target.files[0]) {
       const reader = new FileReader();
       reader.onload = (event) => {
-        setAvatar(event.target?.result as string);
+        const newAvatarUrl = event.target?.result as string;
+        updateUser({ avatarUrl: newAvatarUrl });
       };
       reader.readAsDataURL(e.target.files[0]);
     }
   };
 
-  const handleSaveChanges = () => {
-    // In a real app, you would send this data to your backend/API
-    updateUser({ name, avatarUrl: avatar, bio });
+  const handleSaveChanges = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const bio = formData.get('bio') as string;
+    
+    updateUser({ name, bio });
+
     toast({
       title: 'Profile Updated!',
       description: 'Your changes have been saved successfully.',
@@ -66,36 +57,38 @@ export default function ProfilePage() {
           <CardHeader>
             <div className="flex items-center space-x-4">
               <Avatar className="h-24 w-24 border-2 border-primary">
-                <AvatarImage src={avatar} alt={name} />
-                <AvatarFallback className="text-3xl">{getInitials(name)}</AvatarFallback>
+                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                <AvatarFallback className="text-3xl">{getInitials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
-                <CardTitle className="text-3xl font-headline text-primary">{name}</CardTitle>
+                <CardTitle className="text-3xl font-headline text-primary">{user.name}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-6">
-             <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="picture">Profile Picture</Label>
-              <Input id="picture" type="file" onChange={handleImageChange} className="file:text-foreground" />
-              <p className="text-sm text-muted-foreground">Upload a new profile picture.</p>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="bio">Bio</Label>
-              <Textarea
-                id="bio"
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder="Tell us a little about yourself"
-                className="min-h-[100px]"
-              />
-            </div>
-            <Button onClick={handleSaveChanges}>Save Changes</Button>
+          <CardContent>
+            <form onSubmit={handleSaveChanges} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="name">Name</Label>
+                <Input id="name" name="name" defaultValue={user.name} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="picture">Profile Picture</Label>
+                <Input id="picture" type="file" onChange={handleImageChange} className="file:text-foreground" accept="image/*" />
+                <p className="text-sm text-muted-foreground">Upload a new profile picture.</p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="bio">Bio</Label>
+                <Textarea
+                  id="bio"
+                  name="bio"
+                  defaultValue={user.bio}
+                  placeholder="Tell us a little about yourself"
+                  className="min-h-[100px]"
+                />
+              </div>
+              <Button type="submit">Save Changes</Button>
+            </form>
           </CardContent>
         </Card>
       </main>
