@@ -101,20 +101,22 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   }, []);
   
   const approveRequest = useCallback((requestId: string) => {
-    const request = requests.find(r => r.id === requestId);
-    if (!request || request.status !== 'pending') return;
-
-    setUsers(prevUsers => prevUsers.map(user => {
-      if (user.id === request.user.id) {
-        return { ...user, balance: user.balance + request.amount };
-      }
-      return user;
-    }));
-
-    setRequests(prevRequests => prevRequests.map(r => 
-      r.id === requestId ? { ...r, status: 'approved' } : r
-    ));
-  }, [requests]);
+    setRequests((prevRequests) => {
+      const request = prevRequests.find(r => r.id === requestId);
+      if (!request || request.status !== 'pending') return prevRequests;
+      
+      setUsers(prevUsers => prevUsers.map(user => {
+        if (user.id === request.user.id) {
+          return { ...user, balance: user.balance + request.amount };
+        }
+        return user;
+      }));
+      
+      return prevRequests.map(r => 
+        r.id === requestId ? { ...r, status: 'approved' } : r
+      );
+    });
+  }, []);
 
   const addCard = useCallback((newCardData: Omit<Card, 'id'>) => {
     const newCard: Card = {
