@@ -14,11 +14,13 @@ export default function ProfilePage() {
   const { user, updateUser } = useAuth();
   const { toast } = useToast();
   
+  const [name, setName] = useState(user?.name || '');
   const [avatar, setAvatar] = useState(user?.avatarUrl);
   const [bio, setBio] = useState(user?.bio || '');
 
   useEffect(() => {
     if (user) {
+      setName(user.name);
       setAvatar(user.avatarUrl);
       setBio(user.bio || '');
     }
@@ -50,7 +52,7 @@ export default function ProfilePage() {
 
   const handleSaveChanges = () => {
     // In a real app, you would send this data to your backend/API
-    updateUser({ avatarUrl: avatar, bio });
+    updateUser({ name, avatarUrl: avatar, bio });
     toast({
       title: 'Profile Updated!',
       description: 'Your changes have been saved successfully.',
@@ -68,12 +70,16 @@ export default function ProfilePage() {
                 <AvatarFallback className="text-3xl">{getInitials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
-                <CardTitle className="text-3xl font-headline text-primary">{user.name}</CardTitle>
+                <CardTitle className="text-3xl font-headline text-primary">{name}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
+             <div className="space-y-2">
+              <Label htmlFor="name">Name</Label>
+              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="picture">Profile Picture</Label>
               <Input id="picture" type="file" onChange={handleImageChange} className="file:text-foreground" />
