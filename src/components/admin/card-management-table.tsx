@@ -25,14 +25,25 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useAdminData } from '@/contexts/admin-data-context';
 
 export function CardManagementTable() {
-  const { cards, updateCard } = useAdminData();
+  const { cards, updateCard, deleteCard } = useAdminData();
   const { convertPrice } = useCurrency();
   const [editingCard, setEditingCard] = useState<CardType | null>(null);
+  const [deletingCard, setDeletingCard] = useState<CardType | null>(null);
   const { toast } = useToast();
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -69,6 +80,16 @@ export function CardManagementTable() {
       description: 'The card details have been successfully saved.',
     });
   };
+  
+  const handleDeleteConfirm = () => {
+    if (!deletingCard) return;
+    deleteCard(deletingCard.id);
+    toast({
+      title: 'Card Deleted',
+      description: `The card "${deletingCard.title}" has been deleted.`,
+    });
+    setDeletingCard(null);
+  }
 
   const handleFileChange = (file: File | null) => {
     if (file && file.type.startsWith('image/')) {
@@ -144,7 +165,7 @@ export function CardManagementTable() {
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
                         <DropdownMenuItem onClick={() => handleEditClick(card)}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-red-500">Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setDeletingCard(card)} className="text-red-500 focus:bg-red-500/10 focus:text-red-500">Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -228,6 +249,21 @@ export function CardManagementTable() {
           )}
         </DialogContent>
       </Dialog>
+      
+      <AlertDialog open={!!deletingCard} onOpenChange={(isOpen) => !isOpen && setDeletingCard(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the card <span className="font-semibold">{deletingCard?.title}</span>.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

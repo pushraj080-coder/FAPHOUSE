@@ -13,6 +13,7 @@ export type AdminDataContextType = {
   approveRequest: (requestId: string) => void;
   addCard: (card: Omit<Card, 'id'>) => void;
   updateCard: (card: Card) => void;
+  deleteCard: (cardId: string) => void;
 };
 
 const AdminDataContext = createContext<AdminDataContextType | undefined>(undefined);
@@ -44,7 +45,12 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn(`Error writing ${key} to localStorage. Data may be temporary.`, error);
+    // Catch quota exceeded errors, which can happen with large image data URIs
+    if (error instanceof DOMException && (error.name === 'QuotaExceededError')) {
+      console.warn(`Warning: Could not save '${key}' to localStorage because it would exceed the storage quota. Data will be temporary for this session.`);
+    } else {
+      console.warn(`Error writing ${key} to localStorage.`, error);
+    }
   }
 }
 
@@ -54,43 +60,22 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [cards, setCards] = useState<Card[]>([]);
 
   useEffect(() => {
-    const storedUsers = getFromLocalStorage('users', mockUsers);
-    const storedRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
-    const storedCards = getFromLocalStorage('cards', getMockCards());
-
-    setUsers(storedUsers);
-    setRequests(storedRequests);
-    setCards(storedCards);
-    
-    // Only set initial mock data if it doesn't exist to avoid quota errors on large image uploads
+    // Only set initial mock data if it doesn't exist to avoid overwriting on every load.
     if (!window.localStorage.getItem('users')) {
       setInLocalStorage('users', mockUsers);
     }
     if (!window.localStorage.getItem('paymentRequests')) {
       setInLocalStorage('paymentRequests', mockPaymentRequests);
     }
-    // We avoid storing cards by default now to prevent large image data from causing errors.
-    // If cards are not in localStorage, we initialize them from mock data.
     if (!window.localStorage.getItem('cards')) {
+      // We only store cards initially. Further updates are in-memory.
       setInLocalStorage('cards', getMockCards());
     }
+    
+    setUsers(getFromLocalStorage('users', mockUsers));
+    setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
+    setCards(getFromLocalStorage('cards', getMockCards()));
   }, []);
-
-  // Update local storage whenever data changes
-  useEffect(() => {
-    setInLocalStorage('users', users);
-  }, [users]);
-
-  useEffect(() => {
-    setInLocalStorage('paymentRequests', requests);
-  }, [requests]);
-
-  useEffect(() => {
-    // Avoid saving large card image data to local storage on every change.
-    // We only save it on initial load now.
-    // setInLocalStorage('cards', cards);
-  }, [cards]);
-
 
   const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
     setUsers((prevUsers) => {
@@ -153,7 +138,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
         id: `card-${Date.now()}-${Math.random()}`
       };
       const newCards = [newCard, ...prevCards];
-      // Do not write to local storage here to avoid quota errors
+      // Do not write to local storage here to avoid quota errors on image uploads
       return newCards;
     });
   }, []);
@@ -166,6 +151,15 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const deleteCard = useCallback((cardId: string) => {
+    setCards((prevCards) => {
+      const newCards = prevCards.filter((c) => c.id !== cardId);
+      // Do not write to local storage here to avoid quota errors
+      return newCards;
+    });
+  }, []);
+
+
   const value = useMemo(() => ({ 
     users, 
     requests, 
@@ -175,8 +169,9 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     updateRequest, 
     approveRequest, 
     addCard, 
-    updateCard 
-  }), [users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard]);
+    updateCard,
+    deleteCard,
+  }), [users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard, deleteCard]);
 
   return (
     <AdminDataContext.Provider value={value}>
