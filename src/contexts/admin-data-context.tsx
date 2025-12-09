@@ -2,6 +2,7 @@
 import { mockPaymentRequests, mockUsers, getMockCards } from '@/lib/data';
 import type { PaymentRequest, User, Card } from '@/lib/types';
 import { createContext, useContext, useState, type ReactNode, useEffect } from 'react';
+import { useAuth } from '@/hooks/use-auth';
 
 export type AdminDataContextType = {
   users: User[];
@@ -16,14 +17,12 @@ export type AdminDataContextType = {
 
 const AdminDataContext = createContext<AdminDataContextType | undefined>(undefined);
 
-// Helper function to get data from localStorage
 const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   if (typeof window === 'undefined') {
     return fallback;
   }
   try {
     const item = window.localStorage.getItem(key);
-    // If item is not found, return fallback, which allows initial client-side generation
     if (item === null) return fallback;
     return JSON.parse(item);
   } catch (error) {
@@ -32,7 +31,6 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   }
 };
 
-// Helper function to set data to localStorage
 const setInLocalStorage = <T,>(key: string, value: T) => {
   if (typeof window === 'undefined') {
     return;
@@ -45,22 +43,34 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 }
 
 export function AdminDataProvider({ children }: { children: ReactNode }) {
+  const { user: authUser, updateUser: updateAuthUser } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
 
   useEffect(() => {
-    // Initialize state from localStorage on the client side only
     setUsers(getFromLocalStorage('users', mockUsers));
     setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
     setCards(getFromLocalStorage('cards', getMockCards()));
   }, []);
 
-  useEffect(() => setInLocalStorage('users', users), [users]);
-  useEffect(() => setInLocalStorage('paymentRequests', requests), [requests]);
   useEffect(() => {
-    // Only save cards to localStorage if the array is not empty
-    // This prevents overwriting on initial render before client-side data is loaded.
+    setInLocalStorage('users', users);
+    // Sync auth user if it exists in the updated users list
+    if (authUser) {
+      const latestAuthUserData = users.find(u => u.id === authUser.id);
+      if (latestAuthUserData) {
+        // Prevent infinite loops by checking if data is actually different
+        if (JSON.stringify(latestAuthUserData) !== JSON.stringify(authUser)) {
+          updateAuthUser(latestAuthUserData);
+        }
+      }
+    }
+  }, [users, authUser, updateAuthUser]);
+
+  useEffect(() => setInLocalStorage('paymentRequests', requests), [requests]);
+  
+  useEffect(() => {
     if (cards.length > 0) {
       setInLocalStorage('cards', cards);
     }
@@ -85,7 +95,6 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     const request = requests.find(r => r.id === requestId);
     if (!request || request.status !== 'pending') return;
 
-    // Update user balance
     setUsers(prevUsers => prevUsers.map(user => {
       if (user.id === request.user.id) {
         return { ...user, balance: user.balance + request.amount };
@@ -93,7 +102,6 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       return user;
     }));
 
-    // Update request status
     setRequests(prevRequests => prevRequests.map(r => 
       r.id === requestId ? { ...r, status: 'approved' } : r
     ));
