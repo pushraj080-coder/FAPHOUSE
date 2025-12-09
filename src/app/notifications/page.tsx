@@ -1,9 +1,10 @@
 'use client';
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Bell, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-const notifications = [
+const initialNotifications = [
     {
         id: 1,
         title: "Payment Approved",
@@ -29,7 +30,16 @@ const notifications = [
 
 export default function NotificationsPage() {
   const router = useRouter();
+  const [notifications, setNotifications] = useState(initialNotifications);
   
+  const handleNotificationClick = (id: number) => {
+    setNotifications(prevNotifications => 
+      prevNotifications.map(notification => 
+        notification.id === id ? { ...notification, read: true } : notification
+      )
+    );
+  };
+
   return (
     <main className="container mx-auto px-4 py-8 max-w-2xl">
       <button onClick={() => router.back()} className="flex items-center text-3xl font-bold font-science-gothic text-primary mb-6 hover:text-primary-foreground transition-colors">
@@ -40,7 +50,11 @@ export default function NotificationsPage() {
         <CardContent className="p-0">
             <div className="space-y-4">
                 {notifications.map((notification) => (
-                    <div key={notification.id} className="p-4 border-b last:border-b-0 flex items-start gap-4">
+                    <div 
+                      key={notification.id} 
+                      className="p-4 border-b last:border-b-0 flex items-start gap-4 cursor-pointer hover:bg-muted/50 transition-colors"
+                      onClick={() => handleNotificationClick(notification.id)}
+                    >
                         <div className="mt-1">
                             <Bell className={`h-5 w-5 ${notification.read ? 'text-muted-foreground' : 'text-primary'}`} />
                         </div>
