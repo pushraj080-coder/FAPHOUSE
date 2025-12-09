@@ -2,10 +2,8 @@
 import { redirect } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, CreditCard, DollarSign, LifeBuoy } from 'lucide-react';
-import { UserManagementTable } from '@/components/admin/user-management-table';
+import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog } from 'lucide-react';
 import Link from 'next/link';
-import { CardManagement } from '@/components/admin/card-management';
 
 const Page = () => {
   const { user } = useAuth();
@@ -68,8 +66,30 @@ const Page = () => {
         </div>
         
         <div className="grid gap-8 md:grid-cols-2 mt-8">
-            <UserManagementTable />
-            <CardManagement />
+            <Link href="/admin/users">
+              <Card className="hover:border-primary transition-colors">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <UserCog /> User Management
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">View and manage all registered users.</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/admin/work">
+              <Card className="hover:border-primary transition-colors">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Wrench /> Work Management
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">Add new cards to the marketplace.</p>
+                </CardContent>
+              </Card>
+            </Link>
         </div>
       </div>
     </>
