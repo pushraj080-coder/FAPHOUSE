@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, CreditCard, DollarSign, LifeBuoy } from 'lucide-react';
 import { UserManagementTable } from '@/components/admin/user-management-table';
 import Link from 'next/link';
+import { CardManagement } from '@/components/admin/card-management';
 
 const Page = () => {
   const { user } = useAuth();
@@ -65,9 +66,10 @@ const Page = () => {
             </CardContent>
           </Card>
         </div>
-
-        <div className="mt-8">
+        
+        <div className="grid gap-8 md:grid-cols-2 mt-8">
             <UserManagementTable />
+            <CardManagement />
         </div>
       </div>
     </>
