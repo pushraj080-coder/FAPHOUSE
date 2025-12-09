@@ -12,7 +12,7 @@ export function StatsCards() {
   const stats = [
     {
       title: 'Balance',
-      value: user ? convertPrice(user.balance) : '$0.00',
+      value: user ? convertPrice(user.balance) : convertPrice(0),
       change: '+20.1% from last month',
       icon: <DollarSign className="h-4 w-4 text-muted-foreground" />,
     },
