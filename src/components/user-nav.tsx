@@ -15,7 +15,7 @@ import { useAuth } from '@/hooks/use-auth.tsx';
 import { CreditCard, LogOut, Settings, User as UserIcon, Shield, Bell } from 'lucide-react';
 
 export function UserNav() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   if (!user) {
     return (
@@ -87,7 +87,7 @@ export function UserNav() {
           )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
+        <DropdownMenuItem onClick={logout}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

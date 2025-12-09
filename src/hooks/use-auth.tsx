@@ -2,11 +2,13 @@
 import { useState, useContext, createContext, type ReactNode, useEffect } from 'react';
 import { useAdminData } from '@/contexts/admin-data-context';
 import type { User } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 type AuthContextType = {
   user: User | null;
   loading: boolean;
   updateUser: (newUserData: Partial<User>) => void;
+  logout: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -49,6 +51,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { users, updateUser: updateAdminUser, isInitialized } = useAdminData();
   const [userId, setUserId] = useState<string | null>(getInitialUserId());
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   const user = users.find(u => u.id === userId) || null;
   
@@ -65,10 +68,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const logout = () => {
+    if (typeof window !== 'undefined') {
+        window.localStorage.removeItem('userId');
+    }
+    setUserId(null);
+    router.push('/login');
+  };
+
   const value = {
     user,
     loading,
     updateUser,
+    logout,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
