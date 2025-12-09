@@ -1,10 +1,10 @@
-import { getApps, initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { getApps, initializeApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getFirebaseConfig } from './config';
 import {
   FirebaseProvider,
-  useAuth,
+  useAuth as useFirebaseAuth,
   useFirebase,
   useFirebaseApp,
   useFirestore,
@@ -13,7 +13,13 @@ import { useUser } from './auth/use-user';
 import { useDoc } from './firestore/use-doc';
 import { FirebaseClientProvider } from './client-provider';
 
-function initializeFirebase() {
+export interface FirebaseContextValue {
+  firebaseApp: FirebaseApp;
+  firestore: Firestore;
+  auth: Auth;
+}
+
+function initializeFirebase(): FirebaseContextValue {
   const firebaseConfig = getFirebaseConfig();
   const apps = getApps();
   const firebaseApp =
@@ -34,5 +40,7 @@ export {
   useFirebase,
   useFirebaseApp,
   useFirestore,
-  useAuth,
 };
+
+// Renaming the auth hook to avoid conflict with the context provider hook
+export const useAuth = useFirebaseAuth;

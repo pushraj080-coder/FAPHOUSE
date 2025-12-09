@@ -1,27 +1,7 @@
 {
-  "entities": {
-    "maintenance": {
-      "title": "Maintenance Status",
-      "description": "Stores the maintenance mode status for the entire application.",
-      "type": "object",
-      "properties": {
-        "isMaintenanceMode": {
-          "type": "boolean",
-          "description": "If true, the site is in maintenance mode."
-        }
-      },
-      "required": ["isMaintenanceMode"]
-    }
-  },
+  "entities": {},
   "auth": {
     "providers": ["anonymous", "google.com"]
   },
-  "firestore": {
-    "/admin_panel/{docId}": {
-      "schema": {
-        "$ref": "#/entities/maintenance"
-      },
-      "description": "Contains documents for admin panel settings, like maintenance mode."
-    }
-  }
+  "firestore": {}
 }
