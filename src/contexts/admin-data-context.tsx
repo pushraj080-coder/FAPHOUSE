@@ -44,7 +44,7 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.error(`Error writing ${key} to localStorage`, error);
+    console.warn(`Error writing ${key} to localStorage. Data will be temporary.`, error);
   }
 }
 
@@ -64,25 +64,19 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setRequests(storedRequests);
     setCards(storedCards.length > 0 ? storedCards : getMockCards());
     setIsInitialized(true);
+
+    // Only set initial data in local storage, to prevent quota errors with large images
+    if (!window.localStorage.getItem('users')) {
+      setInLocalStorage('users', mockUsers);
+    }
+    if (!window.localStorage.getItem('paymentRequests')) {
+      setInLocalStorage('paymentRequests', mockPaymentRequests);
+    }
+    if (!window.localStorage.getItem('cards')) {
+      setInLocalStorage('cards', getMockCards());
+    }
+
   }, []);
-
-  useEffect(() => {
-    if (isInitialized) {
-      setInLocalStorage('users', users);
-    }
-  }, [users, isInitialized]);
-
-  useEffect(() => {
-    if (isInitialized) {
-      setInLocalStorage('paymentRequests', requests);
-    }
-  }, [requests, isInitialized]);
-  
-  useEffect(() => {
-    if (isInitialized) {
-      setInLocalStorage('cards', cards);
-    }
-  }, [cards, isInitialized]);
 
   const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
     setUsers((prevUsers) => 
