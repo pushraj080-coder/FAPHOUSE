@@ -15,7 +15,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useCurrency } from "@/contexts/currency-context";
-import { getMockCards } from '@/lib/data';
 import type { Card as CardType } from '@/lib/types';
 import { MoreHorizontal, UploadCloud, X } from 'lucide-react';
 import {
@@ -25,22 +24,19 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useAdminData } from '@/contexts/admin-data-context';
 
 export function CardManagementTable() {
-  const [cards, setCards] = useState<CardType[]>([]);
+  const { cards, updateCard } = useAdminData();
   const { convertPrice } = useCurrency();
   const [editingCard, setEditingCard] = useState<CardType | null>(null);
   const { toast } = useToast();
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-
-  useEffect(() => {
-    setCards(getMockCards());
-  }, []);
 
   const handleEditClick = (card: CardType) => {
     setEditingCard(card);
@@ -56,18 +52,14 @@ export function CardManagementTable() {
     const updatedPrice = parseFloat(formData.get('price') as string);
     const updatedDescription = formData.get('description') as string;
 
-    const updatedCards = cards.map(c => 
-      c.id === editingCard.id 
-        ? { 
-            ...c, 
-            title: updatedTitle, 
-            priceUSD: updatedPrice, 
-            description: updatedDescription, 
-            imageUrl: imagePreview || c.imageUrl 
-          } 
-        : c
-    );
-    setCards(updatedCards);
+    updateCard({
+      ...editingCard,
+      title: updatedTitle,
+      priceUSD: updatedPrice,
+      description: updatedDescription,
+      imageUrl: imagePreview || editingCard.imageUrl
+    });
+
     setEditingCard(null);
     setImagePreview(null);
     toast({
