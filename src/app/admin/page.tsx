@@ -69,7 +69,7 @@ const Page = () => {
             <Link href="/admin/users">
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 font-science-gothic">
                     <UserCog /> User Management
                   </CardTitle>
                 </CardHeader>
@@ -81,7 +81,7 @@ const Page = () => {
             <Link href="/admin/work">
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 font-science-gothic">
                     <Wrench /> Add New Card
                   </CardTitle>
                 </CardHeader>
@@ -93,7 +93,7 @@ const Page = () => {
              <Link href="/admin/payment-confirmation">
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 font-science-gothic">
                     <ClipboardCheck /> Payment Confirmation
                   </CardTitle>
                 </CardHeader>
@@ -105,7 +105,7 @@ const Page = () => {
              <Link href="/admin/cards">
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 font-science-gothic">
                     <LayoutGrid /> Card Management
                   </CardTitle>
                 </CardHeader>
