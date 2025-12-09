@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { CurrencyProvider } from '@/contexts/currency-context';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { AuthProvider } from '@/hooks/use-auth';
 
 export const metadata: Metadata = {
   title: 'CardTrade',
@@ -31,14 +32,16 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased',
         )}
       >
-        <CurrencyProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <div className="flex-1">{children}</div>
-            <Footer />
-          </div>
-          <Toaster />
-        </CurrencyProvider>
+        <AuthProvider>
+          <CurrencyProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <Header />
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </div>
+            <Toaster />
+          </CurrencyProvider>
+        </AuthProvider>
       </body>
     </html>
   );

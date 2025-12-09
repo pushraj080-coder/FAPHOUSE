@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useToast } from '@/hooks/use-toast';
 
 export default function ProfilePage() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const { toast } = useToast();
   
   const [avatar, setAvatar] = useState(user?.avatarUrl);
   const [bio, setBio] = useState(user?.bio || '');
+
+  useEffect(() => {
+    if (user) {
+      setAvatar(user.avatarUrl);
+      setBio(user.bio || '');
+    }
+  }, [user]);
 
   if (!user) {
     return (
@@ -43,7 +50,7 @@ export default function ProfilePage() {
 
   const handleSaveChanges = () => {
     // In a real app, you would send this data to your backend/API
-    console.log("Saving data:", { avatar, bio });
+    updateUser({ avatarUrl: avatar, bio });
     toast({
       title: 'Profile Updated!',
       description: 'Your changes have been saved successfully.',
