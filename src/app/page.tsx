@@ -1,3 +1,23 @@
+import { Header } from '@/components/layout/header';
+import { CardGrid } from '@/components/dashboard/card-grid';
+import { StatsCards } from '@/components/dashboard/stats-cards';
+
 export default function Home() {
-  return <></>;
+  return (
+    <>
+      <Header />
+      <main className="container mx-auto px-4 py-8">
+        <StatsCards />
+        <section className="mt-12">
+          <h2 className="font-headline text-4xl font-bold text-primary">
+            Available Cards
+          </h2>
+          <p className="text-muted-foreground mt-2">
+            Freshly stocked. Grab yours before they are gone!
+          </p>
+          <CardGrid />
+        </section>
+      </main>
+    </>
+  );
 }

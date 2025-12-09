@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "User avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1657331017197-061601b1de71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc2NTIyMTkxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile person"
+    },
+    {
+      "id": "card-image-1",
+      "description": "Abstract card image",
+      "imageUrl": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzY1Mjc2MTEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract technology"
+    },
+    {
+      "id": "card-image-2",
+      "description": "Geometric card image",
+      "imageUrl": "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnZW9tZXRyaWMlMjBwYXR0ZXJufGVufDB8fHx8MTc2NTIzNzQyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "geometric pattern"
+    },
+    {
+      "id": "card-image-3",
+      "description": "Futuristic card image",
+      "imageUrl": "https://images.unsplash.com/photo-1535391879778-3bae11d29a24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjUyNDIzMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic city"
+    },
+    {
+      "id": "card-image-4",
+      "description": "Cyberpunk card image",
+      "imageUrl": "https://images.unsplash.com/photo-1653613842789-29acfb850e75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjeWJlcnB1bmslMjBhcnR8ZW58MHx8fHwxNzY1MjkyNjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cyberpunk art"
+    },
+    {
+      "id": "card-image-5",
+      "description": "Digital art card image",
+      "imageUrl": "https://images.unsplash.com/photo-1634320714682-ae8b9c9cee60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdpdGFsJTIwYXJ0fGVufDB8fHx8MTc2NTE5OTI4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital art"
+    },
+    {
+      "id": "card-image-6",
+      "description": "Cosmic card image",
+      "imageUrl": "https://images.unsplash.com/photo-1672072750373-bd929b968983?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3NtaWMlMjBzcGFjZXxlbnwwfHx8fDE3NjUyOTI2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cosmic space"
+    },
+    {
+      "id": "card-image-7",
+      "description": "Nature tech card image",
+      "imageUrl": "https://images.unsplash.com/photo-1652141668690-2bdf88d9f2d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuYXR1cmUlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc2NTI5MjYwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature technology"
+    },
+    {
+      "id": "card-image-8",
+      "description": "Liquid metal card image",
+      "imageUrl": "https://images.unsplash.com/photo-1659776026024-ab5d7c6b4433?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaXF1aWQlMjBtZXRhbHxlbnwwfHx8fDE3NjUyNTgzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "liquid metal"
+    },
+    {
+      "id": "card-image-9",
+      "description": "Data stream card image",
+      "imageUrl": "https://images.unsplash.com/photo-1717444308695-cacce29f6991?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGF0YSUyMHN0cmVhbXxlbnwwfHx8fDE3NjUyMzgzNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data stream"
+    },
+    {
+      "id": "card-image-10",
+      "description": "Neural network card image",
+      "imageUrl": "https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2NTE3NjI3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neural network"
+    },
+    {
+      "id": "card-image-11",
+      "description": "Holographic card image",
+      "imageUrl": "https://images.unsplash.com/photo-1635957645025-d26009c61aa2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxob2xvZ3JhcGhpYyUyMHRleHR1cmV8ZW58MHx8fHwxNzY1MjUyODEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "holographic texture"
+    },
+    {
+      "id": "card-image-12",
+      "description": "Glitch art card image",
+      "imageUrl": "https://images.unsplash.com/photo-1660165088018-5a47b88ffcf8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnbGl0Y2glMjBhcnR8ZW58MHx8fHwxNzY1MjkxNjI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "glitch art"
+    },
+    {
+      "id": "card-opened-image",
+      "description": "Special opened card image",
+      "imageUrl": "https://images.unsplash.com/photo-1548670192-f4d99eb0f36e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0cmVhc3VyZSUyMGNoZXN0fGVufDB8fHx8MTc2NTE5MTUzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "treasure chest"
+    },
+    {
+      "id": "company-logo",
+      "description": "Company Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1683729748363-4622bd9f1e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaGllbGQlMjBsb2dvfGVufDB8fHx8MTc2NTI2ODU1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shield logo"
+    }
+  ]
 }
