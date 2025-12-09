@@ -50,7 +50,7 @@ const getFromLocalStorage = <T,>(key: string, fallback: T[]): T[] => {
 
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const { users, updateUser: updateAdminUser, isInitialized } = useAdminData();
+  const { users, updateUser: updateAdminUser } = useAdminData();
   const [userId, setUserId] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -62,20 +62,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    if (isInitialized) {
-        if (userId) {
-            const currentUser = users.find(u => u.id === userId) || null;
-            setUser(currentUser);
-            if (!currentUser) {
-              // If the logged-in user was deleted, log them out.
-              logout();
-            }
-        } else {
-            setUser(null);
-        }
-        setLoading(false);
-    }
-  }, [userId, users, isInitialized]);
+      if (userId) {
+          const currentUser = users.find(u => u.id === userId) || null;
+          setUser(currentUser);
+          if (!currentUser) {
+            logout();
+          }
+      } else {
+          setUser(null);
+      }
+      setLoading(false);
+  }, [userId, users]);
 
 
   const login = useCallback((email: string): boolean => {

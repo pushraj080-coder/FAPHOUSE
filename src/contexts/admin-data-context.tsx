@@ -87,12 +87,11 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   }, [cards, isInitialized]);
 
 
-  const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
-    setUsers((prevUsers) => {
-      const newUsers = prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u));
-      return newUsers;
-    });
-  }, []);
+  const updateUser = (updatedUserData: Partial<User> & { id: string }) => {
+    setUsers((prevUsers) => 
+      prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u))
+    );
+  };
 
   const deleteUser = (userId: string) => {
     setUsers((prevUsers) => prevUsers.filter((u) => u.id !== userId));
@@ -124,7 +123,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setCards((prevCards) => prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c)));
   };
 
-  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard, isInitialized };
+  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard };
 
   return (
     <AdminDataContext.Provider value={value}>
