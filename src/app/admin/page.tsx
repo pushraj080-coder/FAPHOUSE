@@ -31,7 +31,7 @@ const Page = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">1,254</div>
-              <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+              <p className="text-xs text-green-500">+20.1% from last month</p>
             </CardContent>
           </Card>
           <Card>
@@ -41,7 +41,7 @@ const Page = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+2350</div>
-              <p className="text-xs text-muted-foreground">+180.1% from last month</p>
+              <p className="text-xs text-green-500">+180.1% from last month</p>
             </CardContent>
           </Card>
           <Card>
@@ -51,7 +51,7 @@ const Page = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$12,234.00</div>
-              <p className="text-xs text-muted-foreground">+19% from last month</p>
+              <p className="text-xs text-green-500">+19% from last month</p>
             </CardContent>
           </Card>
           <Card>
@@ -61,7 +61,7 @@ const Page = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+5</div>
-              <p className="text-xs text-muted-foreground">+1 since last hour</p>
+              <p className="text-xs text-green-500">+1 since last hour</p>
             </CardContent>
           </Card>
         </div>

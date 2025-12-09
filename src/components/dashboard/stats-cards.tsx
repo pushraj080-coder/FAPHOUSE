@@ -45,7 +45,7 @@ export function StatsCards() {
           </CardHeader>
           <CardContent className="flex flex-col items-center">
             <div className="text-2xl font-display font-bold">{stat.value}</div>
-            <p className="text-xs text-muted-foreground">{stat.change}</p>
+            <p className="text-xs text-green-500">{stat.change}</p>
           </CardContent>
         </Card>
       ))}
