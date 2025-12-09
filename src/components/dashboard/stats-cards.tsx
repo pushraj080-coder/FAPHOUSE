@@ -24,7 +24,7 @@ export function StatsCards() {
     },
     {
       title: 'Active Clients',
-      value: '2,365',
+      value: '43544',
       change: '+19% from last month',
       icon: <Users className="h-4 w-4 text-muted-foreground" />,
     },
