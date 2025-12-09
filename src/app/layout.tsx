@@ -7,6 +7,8 @@ import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { AuthProvider } from '@/hooks/use-auth.tsx';
 import { AdminDataProvider } from '@/contexts/admin-data-context';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { AppGate } from '@/components/app-gate';
 
 export const metadata: Metadata = {
   title: 'CardTrade',
@@ -33,18 +35,22 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased',
         )}
       >
-        <AuthProvider>
-          <AdminDataProvider>
-            <CurrencyProvider>
-              <div className="relative flex min-h-screen flex-col">
-                <Header />
-                <div className="flex-1">{children}</div>
-                <Footer />
-              </div>
-              <Toaster />
-            </CurrencyProvider>
-          </AdminDataProvider>
-        </AuthProvider>
+        <FirebaseClientProvider>
+          <AuthProvider>
+            <AdminDataProvider>
+              <CurrencyProvider>
+                <AppGate>
+                  <div className="relative flex min-h-screen flex-col">
+                    <Header />
+                    <div className="flex-1">{children}</div>
+                    <Footer />
+                  </div>
+                </AppGate>
+                <Toaster />
+              </CurrencyProvider>
+            </AdminDataProvider>
+          </AuthProvider>
+        </FirebaseClientProvider>
       </body>
     </html>
   );
