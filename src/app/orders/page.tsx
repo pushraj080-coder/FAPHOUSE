@@ -8,12 +8,15 @@ import { mockOrders } from '@/lib/data';
 import type { Order } from '@/lib/types';
 import { useCurrency } from '@/contexts/currency-context';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>(mockOrders);
   const [isCardOpen, setIsCardOpen] = useState(false);
   const [openedCardImage, setOpenedCardImage] = useState(PlaceHolderImages.find(img => img.id === 'card-opened-image'));
   const { convertPrice } = useCurrency();
+  const router = useRouter();
 
   const handleOpenCard = (orderId: string) => {
     // In a real app, this would be a server action.
@@ -30,7 +33,10 @@ export default function OrdersPage() {
   return (
     <>
       <main className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold font-headline text-primary mb-6">My Orders</h1>
+        <button onClick={() => router.back()} className="flex items-center text-3xl font-bold font-headline text-primary mb-6 hover:text-primary-foreground transition-colors">
+          <ArrowLeft className="mr-2 h-6 w-6" />
+          My Orders
+        </button>
         {orders.length === 0 ? (
           <p className="text-muted-foreground">You haven't purchased any cards yet.</p>
         ) : (
