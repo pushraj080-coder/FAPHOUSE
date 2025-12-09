@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { CurrencyProvider } from '@/contexts/currency-context';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
-import { AuthProvider } from '@/hooks/use-auth';
+import { AuthProvider } from '@/hooks/use-auth.tsx';
 
 export const metadata: Metadata = {
   title: 'CardTrade',

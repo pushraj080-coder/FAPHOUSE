@@ -1,6 +1,6 @@
 'use client';
 import { redirect } from 'next/navigation';
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth } from '@/hooks/use-auth.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, CreditCard, DollarSign, LifeBuoy } from 'lucide-react';
 import { UserManagementTable } from '@/components/admin/user-management-table';

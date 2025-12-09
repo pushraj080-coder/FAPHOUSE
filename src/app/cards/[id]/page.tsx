@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useCurrency } from '@/contexts/currency-context';
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth } from '@/hooks/use-auth.tsx';
 import { mockCards } from '@/lib/data';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import Link from 'next/link';

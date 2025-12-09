@@ -1,7 +1,7 @@
 'use client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DollarSign, Briefcase, Users, Star } from 'lucide-react';
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth } from '@/hooks/use-auth.tsx';
 import { useCurrency } from '@/contexts/currency-context';
 
 export function StatsCards() {
@@ -43,7 +43,7 @@ export function StatsCards() {
             <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
             {stat.icon}
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex flex-col items-center">
             <div className="text-2xl font-display font-bold">{stat.value}</div>
             <p className="text-xs text-muted-foreground">{stat.change}</p>
           </CardContent>
