@@ -84,7 +84,7 @@ export default function ProfilePage() {
               <Textarea
                 id="bio"
                 value={bio}
-                onChange={(e) => setBio(e.taget.value)}
+                onChange={(e) => setBio(e.target.value)}
                 placeholder="Tell us a little about yourself"
                 className="min-h-[100px]"
               />
