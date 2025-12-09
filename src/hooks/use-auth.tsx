@@ -1,6 +1,6 @@
 'use client';
-import { useState, useContext, createContext, type ReactNode } from 'react';
-import { mockUser } from '@/lib/data';
+import { useState, useContext, createContext, type ReactNode, useEffect } from 'react';
+import { mockUsers } from '@/lib/data';
 import type { User } from '@/lib/types';
 
 type AuthContextType = {
@@ -11,13 +11,18 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// To ensure data consistency, we initialize the user state outside the component.
+let initialUser: User | null = mockUsers[0] || null;
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(mockUser);
+  const [user, setUser] = useState<User | null>(initialUser);
   const [loading, setLoading] = useState(false);
 
   const updateUser = (newUserData: Partial<User>) => {
     if (user) {
-      setUser({ ...user, ...newUserData });
+      const updatedUser = { ...user, ...newUserData };
+      setUser(updatedUser);
+      initialUser = updatedUser; // Keep the global state in sync
     }
   };
 

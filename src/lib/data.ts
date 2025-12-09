@@ -19,7 +19,7 @@ export const mockUsers: User[] = [
     id: 'user-1',
     name: 'Pushraj',
     email: 'pushraj080@gmail.com',
-    avatarUrl: PlaceHolderImages.find(img => img.id === 'user-avatar-1')?.imageUrl || '',
+    avatarUrl: PlaceHolderImages.find(img => img.id === 'user-avatar-1')?.imageUrl || `https://picsum.photos/seed/avatar1/100/100`,
     bio: 'Digital collector and enthusiast. Trading the rarest cards in the digital world.',
     balance: 3405,
     isAdmin: true,
@@ -52,9 +52,6 @@ export const mockUsers: User[] = [
     isAdmin: false,
   }
 ];
-
-export const mockUser: User | null = mockUsers[0];
-
 
 export const mockOrders: Order[] = [
   {
