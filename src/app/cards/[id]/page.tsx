@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useCurrency } from '@/contexts/currency-context';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import type { Card as CardType } from '@/lib/types';
-import { ArrowLeft, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, ImageIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useAdminData } from '@/contexts/admin-data-context';
 
@@ -93,14 +93,20 @@ export default function CardPurchasePage() {
           </Link>
         </Button>
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          <div className="aspect-video relative rounded-lg overflow-hidden border shadow-lg shadow-primary/20">
-            <Image
-              src={card.imageUrl}
-              alt={card.title}
-              fill
-              className="object-cover shadow-lg shadow-primary/20"
-              data-ai-hint={card.imageHint}
-            />
+          <div className="aspect-video relative rounded-lg overflow-hidden border shadow-lg shadow-primary/20 bg-muted">
+            {card.imageUrl ? (
+              <Image
+                src={card.imageUrl}
+                alt={card.title}
+                fill
+                className="object-cover"
+                data-ai-hint={card.imageHint}
+              />
+            ) : (
+              <div className="flex items-center justify-center h-full">
+                <ImageIcon className="h-16 w-16 text-muted-foreground" />
+              </div>
+            )}
           </div>
           <div className="flex flex-col justify-center">
             <h1 className="text-3xl md:text-4xl font-bold font-display tracking-wide text-primary">{card.title}</h1>
