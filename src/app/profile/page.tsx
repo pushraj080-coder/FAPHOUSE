@@ -79,7 +79,7 @@ export default function ProfilePage() {
                 <AvatarFallback className="text-3xl">{getInitials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
-                <CardTitle className="text-3xl font-headline text-primary">{user.name}</CardTitle>
+                <CardTitle className="text-3xl font-science-gothic text-primary">{user.name}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </div>
             </div>
