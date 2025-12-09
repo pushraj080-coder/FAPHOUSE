@@ -8,7 +8,7 @@ import type { Order } from '@/lib/types';
 import { useCurrency } from '@/contexts/currency-context';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ImageIcon } from 'lucide-react';
 import { useAdminData } from '@/contexts/admin-data-context';
 
 export default function OrdersPage() {
@@ -41,13 +41,19 @@ export default function OrdersPage() {
             {orders.map((order) => (
               <Card key={order.id} className="flex flex-col">
                 <CardHeader>
-                  <div className="aspect-video relative rounded-md overflow-hidden">
-                    <Image
-                      src={order.card.imageUrl}
-                      alt={order.card.title}
-                      fill
-                      className="object-cover shadow-lg shadow-primary/20"
-                    />
+                  <div className="aspect-video relative rounded-md overflow-hidden bg-muted">
+                    {order.card.imageUrl ? (
+                        <Image
+                        src={order.card.imageUrl}
+                        alt={order.card.title}
+                        fill
+                        className="object-cover shadow-lg shadow-primary/20"
+                        />
+                    ) : (
+                        <div className="flex items-center justify-center h-full">
+                            <ImageIcon className="h-10 w-10 text-muted-foreground" />
+                        </div>
+                    )}
                   </div>
                   <CardTitle className="pt-4 font-science-gothic">{order.card.title}</CardTitle>
                   <CardDescription>
