@@ -22,6 +22,7 @@ const getInitialUserId = (): string | null => {
         const item = window.localStorage.getItem('userId');
         if (item) return JSON.parse(item);
 
+        // Fallback to admin user on first load if no user is set
         const adminUser = getFromLocalStorage('users', [])?.find(u => u.isAdmin);
         if (adminUser) {
             window.localStorage.setItem('userId', JSON.stringify(adminUser.id));
@@ -50,17 +51,32 @@ const getFromLocalStorage = <T,>(key: string, fallback: T[]): T[] => {
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { users, updateUser: updateAdminUser, isInitialized } = useAdminData();
-  const [userId, setUserId] = useState<string | null>(getInitialUserId());
+  const [userId, setUserId] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-
-  const user = users.find(u => u.id === userId) || null;
   
   useEffect(() => {
+    // Initialize userId only once on the client
+    setUserId(getInitialUserId());
+  }, []);
+
+  useEffect(() => {
     if (isInitialized) {
-      setLoading(false);
+        if (userId) {
+            const currentUser = users.find(u => u.id === userId) || null;
+            setUser(currentUser);
+            if (!currentUser) {
+              // If the logged-in user was deleted, log them out.
+              logout();
+            }
+        } else {
+            setUser(null);
+        }
+        setLoading(false);
     }
-  }, [isInitialized]);
+  }, [userId, users, isInitialized]);
+
 
   const login = useCallback((email: string): boolean => {
     const userToLogin = users.find(u => u.email.toLowerCase() === email.toLowerCase());
@@ -86,6 +102,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         window.localStorage.removeItem('userId');
     }
     setUserId(null);
+    setUser(null); // Clear user state immediately
     router.push('/login');
   };
 
