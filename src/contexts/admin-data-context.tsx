@@ -57,8 +57,9 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 // Function to strip image data before saving to localStorage
 const getCardsForStorage = (cards: Card[]) => {
   return cards.map(card => {
-    // If image is a large data URI, don't save it.
-    if (card.imageUrl.startsWith('data:image')) {
+    // If image is a large data URI from an upload, don't save it to prevent quota errors.
+    // We can identify these because they are very long. The original mock images are standard URLs.
+    if (card.imageUrl.startsWith('data:image') && card.imageUrl.length > 1024) {
       const { imageUrl, ...rest } = card;
       return {...rest, imageUrl: ''}; // Store with an empty image URL
     }
@@ -71,15 +72,19 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
+  
+  // This state will hold newly added cards that have large image data URIs
+  const [sessionCards, setSessionCards] = useState<Card[]>([]);
 
   useEffect(() => {
     const initialUsers = getFromLocalStorage('users', mockUsers);
     const initialRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
-    const initialCards = getFromLocalStorage('cards', getMockCards());
+    // Load only the persistent cards from local storage
+    const storedCards = getFromLocalStorage('cards', getMockCards());
     
     setUsers(initialUsers);
     setRequests(initialRequests);
-    setCards(initialCards);
+    setCards(storedCards);
 
     // Only set initial mock data if it doesn't exist to avoid overwriting.
     if (!window.localStorage.getItem('users')) {
@@ -88,8 +93,9 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     if (!window.localStorage.getItem('paymentRequests')) {
       setInLocalStorage('paymentRequests', mockPaymentRequests);
     }
-    if (!window.localStorage.getItem('cards')) {
-      setInLocalStorage('cards', getCardsForStorage(getMockCards()));
+     if (!window.localStorage.getItem('cards')) {
+      // Store the original mock cards which have safe URLs
+      setInLocalStorage('cards', getMockCards());
     }
   }, []);
 
@@ -148,29 +154,43 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addCard = useCallback((newCardData: Omit<Card, 'id'>) => {
-    setCards(prevCards => {
-       const newCard: Card = {
-        ...newCardData,
-        id: `card-${Date.now()}-${Math.random()}`
-      };
-      const newCards = [newCard, ...prevCards];
-      setInLocalStorage('cards', getCardsForStorage(newCards));
-      return newCards;
-    });
+    const newCard: Card = {
+      ...newCardData,
+      id: `card-${Date.now()}-${Math.random()}`
+    };
+    
+    // Add to session state to make it appear immediately
+    setSessionCards(prev => [newCard, ...prev]);
+
+    // Do NOT save to localStorage to avoid quota errors.
+    // This card will disappear on refresh.
   }, []);
 
   const updateCard = useCallback((updatedCard: Card) => {
+     // Handle updates for both session cards and persistent cards
+    setSessionCards(prev => prev.map(c => c.id === updatedCard.id ? updatedCard : c));
+
     setCards((prevCards) => {
-      const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
-      setInLocalStorage('cards', getCardsForStorage(newCards));
-      return newCards;
+      const cardExistsInPersistent = prevCards.some(c => c.id === updatedCard.id);
+      if (cardExistsInPersistent) {
+        const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
+        // Save to local storage, stripping large image data if necessary
+        setInLocalStorage('cards', getCardsForStorage(newCards));
+        return newCards;
+      }
+      return prevCards;
     });
   }, []);
 
   const deleteCard = useCallback((cardId: string) => {
+     // Handle deletes for both session cards and persistent cards
+    setSessionCards(prev => prev.filter((c) => c.id !== cardId));
+
     setCards((prevCards) => {
       const newCards = prevCards.filter((c) => c.id !== cardId);
-      setInLocalStorage('cards', getCardsForStorage(newCards));
+       if (newCards.length < prevCards.length) { // Check if a card was actually deleted
+        setInLocalStorage('cards', getCardsForStorage(newCards));
+      }
       return newCards;
     });
   }, []);
@@ -179,7 +199,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ 
     users, 
     requests, 
-    cards, 
+    cards: [...sessionCards, ...cards], // Combine session and persistent cards for display
     updateUser, 
     deleteUser, 
     updateRequest, 
@@ -187,7 +207,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     addCard, 
     updateCard,
     deleteCard,
-  }), [users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard, deleteCard]);
+  }), [users, requests, cards, sessionCards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard, deleteCard]);
 
   return (
     <AdminDataContext.Provider value={value}>
