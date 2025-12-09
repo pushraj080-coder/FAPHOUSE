@@ -22,7 +22,9 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   }
   try {
     const item = window.localStorage.getItem(key);
-    return item ? JSON.parse(item) : fallback;
+    // If item is not found, return fallback, which allows initial client-side generation
+    if (item === null) return fallback;
+    return JSON.parse(item);
   } catch (error) {
     console.error(`Error reading ${key} from localStorage`, error);
     return fallback;
@@ -42,13 +44,27 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 }
 
 export function AdminDataProvider({ children }: { children: ReactNode }) {
-  const [users, setUsers] = useState<User[]>(() => getFromLocalStorage('users', mockUsers));
-  const [requests, setRequests] = useState<PaymentRequest[]>(() => getFromLocalStorage('paymentRequests', mockPaymentRequests));
-  const [cards, setCards] = useState<Card[]>(() => getFromLocalStorage('cards', getMockCards()));
+  const [users, setUsers] = useState<User[]>([]);
+  const [requests, setRequests] = useState<PaymentRequest[]>([]);
+  const [cards, setCards] = useState<Card[]>([]);
+
+  useEffect(() => {
+    // Initialize state from localStorage on the client side only
+    setUsers(getFromLocalStorage('users', mockUsers));
+    setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
+    setCards(getFromLocalStorage('cards', getMockCards()));
+  }, []);
 
   useEffect(() => setInLocalStorage('users', users), [users]);
   useEffect(() => setInLocalStorage('paymentRequests', requests), [requests]);
-  useEffect(() => setInLocalStorage('cards', cards), [cards]);
+  useEffect(() => {
+    // Only save cards to localStorage if the array is not empty
+    // This prevents overwriting on initial render before client-side data is loaded.
+    if (cards.length > 0) {
+      setInLocalStorage('cards', cards);
+    }
+  }, [cards]);
+
 
   const updateUser = (updatedUser: User) => {
     setUsers((prevUsers) => prevUsers.map((u) => (u.id === updatedUser.id ? updatedUser : u)));

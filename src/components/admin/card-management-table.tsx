@@ -88,6 +88,20 @@ export function CardManagementTable() {
     }
   };
 
+  if (!cards.length) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>All Cards</CardTitle>
+          <CardDescription>View and manage all cards in the marketplace.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center p-8 text-muted-foreground">Loading card data...</div>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <>
       <Card>
