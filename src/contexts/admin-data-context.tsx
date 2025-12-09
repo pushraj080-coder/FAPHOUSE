@@ -11,6 +11,7 @@ export type AdminDataContextType = {
   deleteUser: (userId: string) => void;
   updateRequest: (request: PaymentRequest) => void;
   approveRequest: (requestId: string) => void;
+  addRequest: (requestData: Omit<PaymentRequest, 'id' | 'date' | 'status'>) => void;
   addCard: (card: Omit<Card, 'id'>) => void;
   updateCard: (card: Card) => void;
   deleteCard: (cardId: string) => void;
@@ -54,8 +55,10 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 
 const getCardsForStorage = (cards: Card[]) => {
   return cards.map(card => {
-    if (card.imageUrl.startsWith('data:image') && card.imageUrl.length > 1024) {
+    // Only strip large image data URIs, not regular URLs
+    if (card.imageUrl.startsWith('data:image') && card.imageUrl.length > 50000) {
       const { imageUrl, ...rest } = card;
+      // Return an empty string for imageUrl to be handled by the UI
       return {...rest, imageUrl: ''}; 
     }
     return card;
@@ -70,6 +73,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [sessionCards, setSessionCards] = useState<Card[]>([]);
 
   useEffect(() => {
+    // Load initial data from localStorage or fallback to mock data
     const initialUsers = getFromLocalStorage('users', mockUsers);
     const initialRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
     const storedCards = getFromLocalStorage('cards', getMockCards());
@@ -78,6 +82,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setRequests(initialRequests);
     setCards(storedCards);
 
+    // If localStorage is empty, populate it with mock data
     if (!window.localStorage.getItem('users')) {
       setInLocalStorage('users', mockUsers);
     }
@@ -85,7 +90,8 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       setInLocalStorage('paymentRequests', mockPaymentRequests);
     }
      if (!window.localStorage.getItem('cards')) {
-      setInLocalStorage('cards', getMockCards());
+      // Store a version of cards without large image data
+      setInLocalStorage('cards', getCardsForStorage(getMockCards()));
     }
   }, []);
 
@@ -113,6 +119,20 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     });
   }, []);
   
+  const addRequest = useCallback((requestData: Omit<PaymentRequest, 'id' | 'date' | 'status'>) => {
+    setRequests(prevRequests => {
+      const newRequest: PaymentRequest = {
+        ...requestData,
+        id: `payment-${Date.now()}`,
+        date: new Date(),
+        status: 'pending',
+      };
+      const newRequests = [newRequest, ...prevRequests];
+      setInLocalStorage('paymentRequests', newRequests);
+      return newRequests;
+    });
+  }, []);
+
   const approveRequest = useCallback((requestId: string) => {
     let approvedAmount = 0;
     let targetUserId = '';
@@ -149,48 +169,68 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       id: `card-${Date.now()}-${Math.random()}`
     };
     
+    // Add to session cards for immediate display
     setSessionCards(prev => [newCard, ...prev]);
+
+    // Also add to the main cards list and persist to localStorage
+    setCards(prev => {
+        const newCards = [newCard, ...prev];
+        setInLocalStorage('cards', getCardsForStorage(newCards));
+        return newCards;
+    });
   }, []);
 
   const updateCard = useCallback((updatedCard: Card) => {
+    // Update session-only cards
     setSessionCards(prev => prev.map(c => c.id === updatedCard.id ? updatedCard : c));
 
+    // Update the main persisted card list
     setCards((prevCards) => {
-      const cardExistsInPersistent = prevCards.some(c => c.id === updatedCard.id);
-      if (cardExistsInPersistent) {
-        const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
-        setInLocalStorage('cards', getCardsForStorage(newCards));
-        return newCards;
-      }
-      return prevCards;
+      const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
+      setInLocalStorage('cards', getCardsForStorage(newCards));
+      return newCards;
     });
   }, []);
 
   const deleteCard = useCallback((cardId: string) => {
+    // Remove from session cards
     setSessionCards(prev => prev.filter((c) => c.id !== cardId));
 
+    // Remove from main persisted cards
     setCards((prevCards) => {
       const newCards = prevCards.filter((c) => c.id !== cardId);
-       if (newCards.length < prevCards.length) { 
+      // Check if a card was actually removed from the persisted list
+      if (newCards.length < prevCards.length) { 
         setInLocalStorage('cards', getCardsForStorage(newCards));
       }
       return newCards;
     });
   }, []);
 
+  // Combine session and persisted cards for display, giving priority to session cards
+  const combinedCards = useMemo(() => {
+    const cardMap = new Map<string, Card>();
+    // Add persisted cards first
+    cards.forEach(card => cardMap.set(card.id, card));
+    // Overwrite with session cards (which are newer or updated)
+    sessionCards.forEach(card => cardMap.set(card.id, card));
+    return Array.from(cardMap.values());
+  }, [cards, sessionCards]);
+
 
   const value = useMemo(() => ({ 
     users, 
     requests, 
-    cards: [...sessionCards, ...cards], 
+    cards: combinedCards, 
     updateUser, 
     deleteUser, 
     updateRequest, 
     approveRequest, 
+    addRequest,
     addCard, 
     updateCard,
     deleteCard,
-  }), [users, requests, cards, sessionCards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard, deleteCard]);
+  }), [users, requests, combinedCards, updateUser, deleteUser, updateRequest, approveRequest, addRequest, addCard, updateCard, deleteCard]);
 
   return (
     <AdminDataContext.Provider value={value}>
