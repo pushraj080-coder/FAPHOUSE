@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import {
   Table,
@@ -51,13 +51,15 @@ export function CardManagementTable() {
     const updatedTitle = formData.get('title') as string;
     const updatedPrice = parseFloat(formData.get('price') as string);
     const updatedDescription = formData.get('description') as string;
+    const updatedImageHint = formData.get('imageHint') as string;
 
     updateCard({
       ...editingCard,
       title: updatedTitle,
       priceUSD: updatedPrice,
       description: updatedDescription,
-      imageUrl: imagePreview || editingCard.imageUrl
+      imageUrl: imagePreview || editingCard.imageUrl,
+      imageHint: updatedImageHint || editingCard.imageHint,
     });
 
     setEditingCard(null);
@@ -88,7 +90,7 @@ export function CardManagementTable() {
     }
   };
 
-  if (!cards.length) {
+  if (!cards || cards.length === 0) {
     return (
       <Card>
         <CardHeader>
@@ -96,7 +98,7 @@ export function CardManagementTable() {
           <CardDescription>View and manage all cards in the marketplace.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="text-center p-8 text-muted-foreground">Loading card data...</div>
+          <div className="text-center p-8 text-muted-foreground">No cards found. Add one to get started!</div>
         </CardContent>
       </Card>
     );
@@ -153,7 +155,7 @@ export function CardManagementTable() {
         </CardContent>
       </Card>
 
-      <Dialog open={!!editingCard} onOpenChange={(isOpen) => !isOpen && setEditingCard(null)}>
+      <Dialog open={!!editingCard} onOpenChange={(isOpen) => { if (!isOpen) { setEditingCard(null); setImagePreview(null); }}}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Edit Card</DialogTitle>
@@ -166,11 +168,16 @@ export function CardManagementTable() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="price">Price (USD)</Label>
-                <Input id="price" name="price" type="number" defaultValue={editingCard.priceUSD} required />
+                <Input id="price" name="price" type="number" defaultValue={editingCard.priceUSD} required step="0.01" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="description">Description</Label>
                 <Textarea id="description" name="description" defaultValue={editingCard.description} required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="imageHint">Image Hint</Label>
+                <Input id="imageHint" name="imageHint" defaultValue={editingCard.imageHint} placeholder="e.g., abstract technology" />
+                <p className="text-xs text-muted-foreground">Optional: Two keywords for AI image search.</p>
               </div>
               <div className="space-y-2">
                 <Label>Card Image</Label>
@@ -214,7 +221,7 @@ export function CardManagementTable() {
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setEditingCard(null)}>Cancel</Button>
+                  <Button type="button" variant="outline" onClick={() => { setEditingCard(null); setImagePreview(null); }}>Cancel</Button>
                   <Button type="submit">Save Changes</Button>
               </div>
             </form>

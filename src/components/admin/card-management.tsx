@@ -9,9 +9,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { UploadCloud, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAdminData } from '@/contexts/admin-data-context';
 
 export function CardManagement() {
   const { toast } = useToast();
+  const { addCard } = useAdminData();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -56,11 +58,12 @@ export function CardManagement() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const title = formData.get('title');
-    const price = formData.get('price');
-    const description = formData.get('description');
+    const title = formData.get('title') as string;
+    const priceStr = formData.get('price') as string;
+    const description = formData.get('description') as string;
+    const imageHint = formData.get('imageHint') as string;
 
-    if (!title || !price || !description || !imagePreview) {
+    if (!title || !priceStr || !description || !imagePreview) {
       toast({
         title: 'Incomplete Form',
         description: 'Please fill out all fields and upload an image.',
@@ -68,14 +71,15 @@ export function CardManagement() {
       });
       return;
     }
-    
-    // In a real app, you would handle the form submission,
-    // e.g., upload the image and save the card data.
-    console.log({
+
+    const priceUSD = parseFloat(priceStr);
+
+    addCard({
       title,
-      price,
+      priceUSD,
       description,
-      image: imagePreview.substring(0, 50) + '...',
+      imageUrl: imagePreview,
+      imageHint: imageHint || 'custom card'
     });
 
     toast({
@@ -102,11 +106,16 @@ export function CardManagement() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="price">Price (USD)</Label>
-            <Input id="price" name="price" type="number" placeholder="e.g., 99.99" required />
+            <Input id="price" name="price" type="number" placeholder="e.g., 99.99" required step="0.01" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="description">Description</Label>
             <Textarea id="description" name="description" placeholder="A short description of the card." required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="imageHint">Image Hint</Label>
+            <Input id="imageHint" name="imageHint" placeholder="e.g., abstract technology" />
+             <p className="text-xs text-muted-foreground">Optional: Two keywords for AI image search.</p>
           </div>
           <div className="space-y-2">
             <Label>Card Image</Label>
@@ -126,7 +135,7 @@ export function CardManagement() {
                     type="button"
                     variant="destructive"
                     size="icon"
-                    className="absolute top-2 right-2 h-6 w-6"
+                    className="absolute top-2 right-2 h-6 w-6 z-10"
                     onClick={() => setImagePreview(null)}
                   >
                     <X className="h-4 w-4" />
@@ -141,13 +150,13 @@ export function CardManagement() {
                   <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF</p>
                 </div>
               )}
-              <Input
-                id="dropzone-file"
-                type="file"
-                className="hidden"
-                accept="image/*"
-                onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
-              />
+               <Input
+                    id="dropzone-file"
+                    type="file"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    accept="image/*"
+                    onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
+                />
             </div>
           </div>
           <Button type="submit" className="w-full">Add Card</Button>

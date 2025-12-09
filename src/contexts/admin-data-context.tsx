@@ -11,6 +11,7 @@ export type AdminDataContextType = {
   deleteUser: (userId: string) => void;
   updateRequest: (request: PaymentRequest) => void;
   approveRequest: (requestId: string) => void;
+  addCard: (card: Omit<Card, 'id'>) => void;
   updateCard: (card: Card) => void;
 };
 
@@ -55,18 +56,15 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Initialize state from localStorage on the client only
-    setUsers(getFromLocalStorage('users', mockUsers));
-    setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
-    setCards(getFromLocalStorage('cards', []));
+    const storedUsers = getFromLocalStorage('users', mockUsers);
+    const storedRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
+    const storedCards = getFromLocalStorage('cards', getMockCards());
+
+    setUsers(storedUsers);
+    setRequests(storedRequests);
+    setCards(storedCards.length > 0 ? storedCards : getMockCards());
     setIsInitialized(true);
   }, []);
-  
-  useEffect(() => {
-    if(isInitialized){
-        setCards(getMockCards());
-    }
-  }, [isInitialized]);
-
 
   useEffect(() => {
     if (isInitialized) {
@@ -81,29 +79,28 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   }, [requests, isInitialized]);
   
   useEffect(() => {
-    if (isInitialized && cards.length > 0) {
+    if (isInitialized) {
       setInLocalStorage('cards', cards);
     }
   }, [cards, isInitialized]);
 
-
-  const updateUser = (updatedUserData: Partial<User> & { id: string }) => {
+  const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
     setUsers((prevUsers) => 
       prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u))
     );
-  };
+  }, []);
 
-  const deleteUser = (userId: string) => {
+  const deleteUser = useCallback((userId: string) => {
     setUsers((prevUsers) => prevUsers.filter((u) => u.id !== userId));
-  };
+  }, []);
 
-  const updateRequest = (updatedRequest: PaymentRequest) => {
+  const updateRequest = useCallback((updatedRequest: PaymentRequest) => {
     setRequests((prevRequests) =>
       prevRequests.map((r) => (r.id === updatedRequest.id ? updatedRequest : r))
     );
-  };
+  }, []);
   
-  const approveRequest = (requestId: string) => {
+  const approveRequest = useCallback((requestId: string) => {
     const request = requests.find(r => r.id === requestId);
     if (!request || request.status !== 'pending') return;
 
@@ -117,13 +114,21 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setRequests(prevRequests => prevRequests.map(r => 
       r.id === requestId ? { ...r, status: 'approved' } : r
     ));
-  };
+  }, [requests]);
 
-  const updateCard = (updatedCard: Card) => {
+  const addCard = useCallback((newCardData: Omit<Card, 'id'>) => {
+    const newCard: Card = {
+      ...newCardData,
+      id: `card-${Date.now()}` // Simple unique ID generation
+    };
+    setCards(prevCards => [newCard, ...prevCards]);
+  }, []);
+
+  const updateCard = useCallback((updatedCard: Card) => {
     setCards((prevCards) => prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c)));
-  };
+  }, []);
 
-  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard };
+  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard };
 
   return (
     <AdminDataContext.Provider value={value}>
