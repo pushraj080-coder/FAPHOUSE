@@ -11,20 +11,52 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// To ensure data consistency, we initialize the user state outside the component.
-let initialUser: User | null = mockUsers[0] || null;
+// Function to get the initial user from localStorage or fallback to mock data
+const getInitialUser = (): User | null => {
+  if (typeof window === 'undefined') {
+    return mockUsers[0] || null;
+  }
+  try {
+    const item = window.localStorage.getItem('user');
+    return item ? JSON.parse(item) : (mockUsers[0] || null);
+  } catch (error) {
+    console.error('Error reading user from localStorage', error);
+    return mockUsers[0] || null;
+  }
+};
+
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(initialUser);
-  const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setUser(getInitialUser());
+    setLoading(false);
+  }, []);
+
 
   const updateUser = (newUserData: Partial<User>) => {
     if (user) {
       const updatedUser = { ...user, ...newUserData };
       setUser(updatedUser);
-      initialUser = updatedUser; // Keep the global state in sync
+      try {
+        window.localStorage.setItem('user', JSON.stringify(updatedUser));
+      } catch (error) {
+        console.error('Error saving user to localStorage', error);
+      }
     }
   };
+
+  useEffect(() => {
+    if (user) {
+        try {
+            localStorage.setItem('user', JSON.stringify(user));
+        } catch (error) {
+            console.error('Error saving user to localStorage on change', error);
+        }
+    }
+  }, [user]);
 
   // In a real application, this would interact with an auth provider.
   const value = {
