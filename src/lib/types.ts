@@ -27,6 +27,16 @@ export type Order = {
   status: 'new' | 'opened';
 };
 
+export type PaymentRequest = {
+  id: string;
+  user: User;
+  amount: number;
+  type: 'Crypto Transfer' | 'Gift Card';
+  proofUrl: string;
+  status: 'pending' | 'approved' | 'rejected';
+  date: Date;
+}
+
 export type Currency = {
   code: 'USD' | 'INR' | 'EUR' | 'BTC' | 'GBP' | 'JPY';
   name: string;

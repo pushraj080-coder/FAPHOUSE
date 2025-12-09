@@ -1,4 +1,4 @@
-import type { Card, User, Order, ConversionRates, Currency } from './types';
+import type { Card, User, Order, ConversionRates, Currency, PaymentRequest } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const cardImages = PlaceHolderImages.filter(img => img.id.startsWith('card-image-'));
@@ -71,6 +71,36 @@ export const mockOrders: Order[] = [
     purchaseCurrency: 'USD',
     date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
     status: 'new',
+  },
+];
+
+export const mockPaymentRequests: PaymentRequest[] = [
+  {
+    id: 'payment-1',
+    user: mockUsers[1],
+    amount: 100,
+    type: 'Crypto Transfer',
+    proofUrl: 'https://picsum.photos/seed/proof1/400/300',
+    status: 'pending',
+    date: new Date(Date.now() - 1 * 60 * 60 * 1000), // 1 hour ago
+  },
+  {
+    id: 'payment-2',
+    user: mockUsers[2],
+    amount: 50,
+    type: 'Gift Card',
+    proofUrl: 'https://picsum.photos/seed/proof2/400/300',
+    status: 'pending',
+    date: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+  },
+  {
+    id: 'payment-3',
+    user: mockUsers[3],
+    amount: 250,
+    type: 'Crypto Transfer',
+    proofUrl: 'https://picsum.photos/seed/proof3/400/300',
+    status: 'pending',
+    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
   },
 ];
 

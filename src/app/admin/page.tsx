@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog } from 'lucide-react';
+import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog, ClipboardCheck } from 'lucide-react';
 import Link from 'next/link';
 
 const Page = () => {
@@ -65,7 +65,7 @@ const Page = () => {
           </Card>
         </div>
         
-        <div className="grid gap-8 md:grid-cols-2 mt-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8">
             <Link href="/admin/users">
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
@@ -87,6 +87,18 @@ const Page = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">Add new cards to the marketplace.</p>
+                </CardContent>
+              </Card>
+            </Link>
+             <Link href="/admin/payment-confirmation">
+              <Card className="hover:border-primary transition-colors">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <ClipboardCheck /> Payment Confirmation
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">Approve or reject user deposits.</p>
                 </CardContent>
               </Card>
             </Link>

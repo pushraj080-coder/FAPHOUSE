@@ -1,0 +1,128 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { mockPaymentRequests } from "@/lib/data";
+import type { PaymentRequest } from "@/lib/types";
+import { useCurrency } from "@/contexts/currency-context";
+import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
+import { Check, X } from 'lucide-react';
+
+export function PaymentConfirmationTable() {
+  const [requests, setRequests] = useState<PaymentRequest[]>(mockPaymentRequests);
+  const { convertPrice } = useCurrency();
+  const { toast } = useToast();
+
+  const handleAction = (id: string, newStatus: 'approved' | 'rejected') => {
+    // In a real app, this would be a server action.
+    setRequests(prevRequests =>
+      prevRequests.map(r => (r.id === id ? { ...r, status: newStatus } : r))
+    );
+    toast({
+      title: `Request ${newStatus}`,
+      description: `The payment request has been ${newStatus}.`,
+    });
+  };
+
+  const getStatusVariant = (status: PaymentRequest['status']) => {
+    switch (status) {
+      case 'approved':
+        return 'default';
+      case 'rejected':
+        return 'destructive';
+      case 'pending':
+      default:
+        return 'secondary';
+    }
+  };
+  
+  const pendingRequests = requests.filter(r => r.status === 'pending');
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Pending Requests</CardTitle>
+        <CardDescription>Review and process pending deposit requests.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>User</TableHead>
+              <TableHead>Amount</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead>Date</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {pendingRequests.length > 0 ? (
+              pendingRequests.map((request) => (
+                <TableRow key={request.id}>
+                  <TableCell className="font-medium">
+                    <div>{request.user.name}</div>
+                    <div className="text-sm text-muted-foreground">{request.user.email}</div>
+                  </TableCell>
+                  <TableCell>{convertPrice(request.amount)}</TableCell>
+                  <TableCell>{request.type}</TableCell>
+                  <TableCell>{new Date(request.date).toLocaleString()}</TableCell>
+                  <TableCell>
+                    <Badge variant={getStatusVariant(request.status)}>{request.status}</Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="outline" size="sm" className="mr-2">View Proof</Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Payment Proof</DialogTitle>
+                        </DialogHeader>
+                        <div className="relative aspect-video">
+                            <Image src={request.proofUrl} alt="Payment Proof" fill className="object-contain" />
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      className="mr-2 text-green-500 hover:bg-green-500/10"
+                      onClick={() => handleAction(request.id, 'approved')}
+                    >
+                      <Check className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      className="text-red-500 hover:bg-red-500/10"
+                      onClick={() => handleAction(request.id, 'rejected')}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={6} className="text-center">No pending requests.</TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  );
+}
