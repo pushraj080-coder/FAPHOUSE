@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -7,9 +8,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProfilePage() {
   const { user } = useAuth();
+  const { toast } = useToast();
+  
+  const [avatar, setAvatar] = useState(user?.avatarUrl);
+  const [bio, setBio] = useState(user?.bio || '');
 
   if (!user) {
     return (
@@ -20,10 +26,29 @@ export default function ProfilePage() {
       </>
     );
   }
-  
+
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setAvatar(event.target?.result as string);
+      };
+      reader.readAsDataURL(e.target.files[0]);
+    }
+  };
+
+  const handleSaveChanges = () => {
+    // In a real app, you would send this data to your backend/API
+    console.log("Saving data:", { avatar, bio });
+    toast({
+      title: 'Profile Updated!',
+      description: 'Your changes have been saved successfully.',
+    });
+  };
 
   return (
     <>
@@ -32,7 +57,7 @@ export default function ProfilePage() {
           <CardHeader>
             <div className="flex items-center space-x-4">
               <Avatar className="h-24 w-24 border-2 border-primary">
-                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                <AvatarImage src={avatar} alt={user.name} />
                 <AvatarFallback className="text-3xl">{getInitials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
@@ -44,19 +69,20 @@ export default function ProfilePage() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="picture">Profile Picture</Label>
-              <Input id="picture" type="file" className="file:text-foreground" />
+              <Input id="picture" type="file" onChange={handleImageChange} className="file:text-foreground" />
               <p className="text-sm text-muted-foreground">Upload a new profile picture.</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="bio">Bio</Label>
               <Textarea
                 id="bio"
-                defaultValue={user.bio}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
                 placeholder="Tell us a little about yourself"
                 className="min-h-[100px]"
               />
             </div>
-            <Button>Save Changes</Button>
+            <Button onClick={handleSaveChanges}>Save Changes</Button>
           </CardContent>
         </Card>
       </main>
