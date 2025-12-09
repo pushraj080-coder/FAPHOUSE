@@ -56,7 +56,7 @@ export default function OrdersPage() {
                       className="object-cover shadow-lg shadow-primary/20"
                     />
                   </div>
-                  <CardTitle className="pt-4">{order.card.title}</CardTitle>
+                  <CardTitle className="pt-4 font-science-gothic">{order.card.title}</CardTitle>
                   <CardDescription>
                     Purchased on {new Date(order.date).toLocaleDateString()}
                   </CardDescription>
@@ -81,7 +81,7 @@ export default function OrdersPage() {
       <Dialog open={isCardOpen} onOpenChange={setIsCardOpen}>
         <DialogContent className="sm:max-w-[425px] bg-background border-primary shadow-lg shadow-primary/20">
           <DialogHeader>
-            <DialogTitle className="text-primary font-headline text-2xl text-center">Card Revealed!</DialogTitle>
+            <DialogTitle className="text-primary font-science-gothic text-2xl text-center">Card Revealed!</DialogTitle>
           </DialogHeader>
           <div className="p-4 flex justify-center items-center">
             {openedCardImage && (
