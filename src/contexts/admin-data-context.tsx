@@ -24,7 +24,13 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   try {
     const item = window.localStorage.getItem(key);
     if (item === null) return fallback;
-    return JSON.parse(item);
+    return JSON.parse(item, (k, v) => {
+      // A simple reviver to convert date strings back to Date objects
+      if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/.test(v)) {
+        return new Date(v);
+      }
+      return v;
+    });
   } catch (error) {
     console.error(`Error reading ${key} from localStorage`, error);
     return fallback;
@@ -45,29 +51,34 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 export function AdminDataProvider({ children }: { children: ReactNode }) {
   const { user: authUser, updateUser: updateAuthUser } = useAuth();
 
-  const [users, setUsers] = useState<User[]>(() => getFromLocalStorage('users', mockUsers));
-  const [requests, setRequests] = useState<PaymentRequest[]>(() => getFromLocalStorage('paymentRequests', mockPaymentRequests));
-  const [cards, setCards] = useState<Card[]>(() => getFromLocalStorage('cards', getMockCards()));
+  const [users, setUsers] = useState<User[]>([]);
+  const [requests, setRequests] = useState<PaymentRequest[]>([]);
+  const [cards, setCards] = useState<Card[]>([]);
 
   useEffect(() => {
+    // Initialize state from localStorage on the client only
     setUsers(getFromLocalStorage('users', mockUsers));
     setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
     setCards(getFromLocalStorage('cards', getMockCards()));
   }, []);
 
+
   useEffect(() => {
     setInLocalStorage('users', users);
-    if (authUser) {
+  }, [users]);
+  
+  useEffect(() => {
+     if (authUser) {
       const latestAuthUserData = users.find(u => u.id === authUser.id);
-      if (latestAuthUserData) {
-        if (JSON.stringify(latestAuthUserData) !== JSON.stringify(authUser)) {
-          updateAuthUser(latestAuthUserData, false); // Don't write back to LS from auth
-        }
+      if (latestAuthUserData && JSON.stringify(latestAuthUserData) !== JSON.stringify(authUser)) {
+          updateAuthUser(latestAuthUserData, false);
       }
     }
   }, [users, authUser, updateAuthUser]);
 
-  useEffect(() => setInLocalStorage('paymentRequests', requests), [requests]);
+  useEffect(() => {
+    setInLocalStorage('paymentRequests', requests)
+  }, [requests]);
   
   useEffect(() => {
     if (cards.length > 0) {
