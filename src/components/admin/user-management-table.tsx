@@ -29,9 +29,11 @@ import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { Badge } from "../ui/badge";
 import { Switch } from "../ui/switch";
+import { useAuth } from "@/hooks/use-auth";
 
 export function UserManagementTable() {
-  const { users, updateUser } = useAdminData();
+  const { user: loggedInUser, updateUser: updateAuthUser } = useAuth();
+  const { users, updateUser: updateAdminUser } = useAdminData();
   const { convertPrice } = useCurrency();
   const { toast } = useToast();
   const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -44,7 +46,7 @@ export function UserManagementTable() {
 
   const handleSaveChanges = () => {
     if (!editingUser) return;
-    
+
     const newBalance = editingUser.balance + balanceAdjustment;
 
     if (newBalance < 0) {
@@ -56,10 +58,19 @@ export function UserManagementTable() {
       return;
     }
 
-    updateUser({
+    const updatedUser = {
       ...editingUser,
       balance: newBalance,
-    });
+    };
+    
+    // Update the user in the admin data context
+    updateAdminUser(updatedUser);
+
+    // If the user being edited is the logged-in user, update the auth context as well
+    if (loggedInUser && loggedInUser.id === updatedUser.id) {
+        updateAuthUser(updatedUser);
+    }
+
 
     toast({
       title: "User Updated",
@@ -70,7 +81,7 @@ export function UserManagementTable() {
 
   const toggleUserStatus = (user: User) => {
     const newStatus = user.status === 'active' ? 'blocked' : 'active';
-    updateUser({ ...user, status: newStatus });
+    updateAdminUser({ ...user, status: newStatus });
     toast({
       title: `User ${newStatus === 'active' ? 'Unblocked' : 'Blocked'}`,
       description: `${user.name} has been ${newStatus}.`,
