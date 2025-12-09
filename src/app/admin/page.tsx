@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
-import { Header } from '@/components/layout/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, CreditCard, DollarSign, LifeBuoy } from 'lucide-react';
 
@@ -15,7 +14,6 @@ const Page = () => {
 
   return (
     <>
-    <Header />
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>

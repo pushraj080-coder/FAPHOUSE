@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -30,7 +29,6 @@ export default function OrdersPage() {
 
   return (
     <>
-      <Header />
       <main className="container mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold font-headline text-primary mb-6">My Orders</h1>
         {orders.length === 0 ? (

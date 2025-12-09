@@ -1,6 +1,5 @@
 'use client';
 
-import { Header } from '@/components/layout/header';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -15,7 +14,6 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <>
-        <Header />
         <main className="container mx-auto px-4 py-8">
           <p>Please log in to view your profile.</p>
         </main>
@@ -29,7 +27,6 @@ export default function ProfilePage() {
 
   return (
     <>
-      <Header />
       <main className="container mx-auto px-4 py-8 max-w-2xl">
         <Card>
           <CardHeader>

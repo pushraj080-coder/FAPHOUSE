@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -55,7 +54,6 @@ export default function DepositPage() {
 
   return (
     <>
-      <Header />
       <main className="container mx-auto px-4 py-8 flex justify-center">
         <Tabs defaultValue="crypto" className="w-full max-w-md">
           <TabsList className="grid w-full grid-cols-2">

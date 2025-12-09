@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -65,7 +64,6 @@ export default function CardPurchasePage({ params }: { params: { id: string } })
 
   return (
     <>
-      <Header />
       <main className="container mx-auto px-4 py-8">
         <Button variant="ghost" asChild className="mb-4">
           <Link href="/">
