@@ -9,10 +9,10 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8">
         <StatsCards />
         <section className="mt-12">
-          <h2 className="font-headline text-4xl font-bold text-primary">
+          <h2 className="font-headline text-4xl font-bold text-primary text-center">
             Available Cards
           </h2>
-          <p className="text-muted-foreground mt-2">
+          <p className="text-muted-foreground mt-2 text-center">
             Freshly stocked. Grab yours before they are gone!
           </p>
           <CardGrid />
