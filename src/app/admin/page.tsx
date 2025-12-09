@@ -17,7 +17,7 @@ const Page = () => {
       <div className="flex-1 space-y-4 p-8 pt-6">
         <div className="flex items-center justify-between space-y-2">
           <Link href="/">
-            <h2 className="text-3xl font-bold tracking-tight hover:text-primary transition-colors">
+            <h2 className="text-3xl font-science-gothic font-bold tracking-tight hover:text-primary transition-colors">
               Admin Dashboard
             </h2>
           </Link>
