@@ -1,5 +1,5 @@
 'use client';
-import { useState, useContext, createContext, type ReactNode, useEffect } from 'react';
+import { useState, useContext, createContext, type ReactNode, useEffect, useCallback } from 'react';
 import { useAdminData } from '@/contexts/admin-data-context';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 type AuthContextType = {
   user: User | null;
   loading: boolean;
+  login: (email: string) => boolean;
   updateUser: (newUserData: Partial<User>) => void;
   logout: () => void;
 };
@@ -61,6 +62,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [isInitialized]);
 
+  const login = useCallback((email: string): boolean => {
+    const userToLogin = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if (userToLogin) {
+      setUserId(userToLogin.id);
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('userId', JSON.stringify(userToLogin.id));
+      }
+      return true;
+    }
+    return false;
+  }, [users]);
+
 
   const updateUser = (newUserData: Partial<User>) => {
     if (userId) {
@@ -79,6 +92,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const value = {
     user,
     loading,
+    login,
     updateUser,
     logout,
   };
