@@ -14,13 +14,13 @@ import { useAdminData } from '@/contexts/admin-data-context';
 
 export default function CardPurchasePage() {
   const params = useParams();
-  const { cards: allCards } = useAdminData();
+  const { cards: allCards, addOrder } = useAdminData();
   const [card, setCard] = useState<CardType | undefined>(undefined);
   const [quantity, setQuantity] = useState(1);
   const { toast } = useToast();
   const router = useRouter();
   const { convertPrice, currency } = useCurrency();
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const cardId = params.id as string;
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function CardPurchasePage() {
   const totalPriceUSD = card.priceUSD * quantity;
 
   const handleBuyNow = () => {
-    if (!user) {
+    if (!user || !card) {
       toast({
         title: 'Authentication Error',
         description: 'Please log in to purchase an item.',
@@ -57,9 +57,17 @@ export default function CardPurchasePage() {
       return;
     }
 
-    // In a real app, you would call a server action here to process the payment.
-    // For now, we'll just simulate it.
-    console.log(`User ${user.id} purchased ${quantity} of ${card.title} for ${totalPriceUSD} USD`);
+    // 1. Deduct balance
+    const newBalance = user.balance - totalPriceUSD;
+    updateUser({ balance: newBalance });
+
+    // 2. Create order
+    addOrder({
+      card: card,
+      quantity: quantity,
+      purchasePrice: totalPriceUSD,
+      purchaseCurrency: currency.code,
+    });
 
     toast({
       title: 'Purchase Successful!',
