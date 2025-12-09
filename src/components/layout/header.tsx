@@ -9,7 +9,7 @@ export function Header() {
       <div className="container flex h-16 max-w-screen-2xl items-center">
         <Logo />
         <div className="flex flex-1 items-center justify-center">
-          <Link href="/" className="transition-colors hover:text-primary">
+          <Link href="/" className="transition-colors text-primary hover:text-primary-foreground">
             <h1 className="font-headline text-3xl font-bold tracking-tighter">
               Flean Cc Shop
             </h1>
