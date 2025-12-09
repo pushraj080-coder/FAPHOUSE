@@ -4,12 +4,28 @@ import { useAuth } from '@/hooks/use-auth.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog, ClipboardCheck, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const Page = () => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const [isAuthorized, setIsAuthorized] = useState(false);
 
-  if (!user?.isAdmin) {
-    redirect('/');
+  useEffect(() => {
+    if (!loading) {
+      if (user?.isAdmin) {
+        setIsAuthorized(true);
+      } else {
+        redirect('/');
+      }
+    }
+  }, [user, loading]);
+
+  if (loading || !isAuthorized) {
+    return (
+      <div className="flex-1 space-y-4 p-8 pt-6">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   return (
