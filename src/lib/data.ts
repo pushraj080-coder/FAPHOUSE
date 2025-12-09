@@ -14,15 +14,47 @@ export const mockCards: Card[] = Array.from({ length: 12 }, (_, i) => ({
   imageHint: cardImages[i]?.imageHint || 'abstract technology',
 }));
 
-export const mockUser: User = {
-  id: 'user-1',
-  name: 'Pushraj',
-  email: 'pushraj080@gmail.com',
-  avatarUrl: PlaceHolderImages.find(img => img.id === 'user-avatar-1')?.imageUrl || '',
-  bio: 'Digital collector and enthusiast. Trading the rarest cards in the digital world.',
-  balance: 3405, // in USD
-  isAdmin: true,
-};
+export const mockUsers: User[] = [
+  {
+    id: 'user-1',
+    name: 'Pushraj',
+    email: 'pushraj080@gmail.com',
+    avatarUrl: PlaceHolderImages.find(img => img.id === 'user-avatar-1')?.imageUrl || '',
+    bio: 'Digital collector and enthusiast. Trading the rarest cards in the digital world.',
+    balance: 3405,
+    isAdmin: true,
+  },
+  {
+    id: 'user-2',
+    name: 'Jane Doe',
+    email: 'jane.doe@example.com',
+    avatarUrl: 'https://picsum.photos/seed/avatar2/100/100',
+    bio: 'Loves collecting digital art.',
+    balance: 150.75,
+    isAdmin: false,
+  },
+  {
+    id: 'user-3',
+    name: 'John Smith',
+    email: 'john.smith@example.com',
+    avatarUrl: 'https://picsum.photos/seed/avatar3/100/100',
+    bio: 'Card game champion.',
+    balance: 850.00,
+    isAdmin: false,
+  },
+  {
+    id: 'user-4',
+    name: 'Alice Johnson',
+    email: 'alice.j@example.com',
+    avatarUrl: 'https://picsum.photos/seed/avatar4/100/100',
+    bio: 'Just getting started with collecting.',
+    balance: 25.50,
+    isAdmin: false,
+  }
+];
+
+export const mockUser: User | null = mockUsers[0];
+
 
 export const mockOrders: Order[] = [
   {
