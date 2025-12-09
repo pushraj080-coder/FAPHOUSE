@@ -31,7 +31,7 @@ export function CardItem({ card, index }: CardItemProps) {
               src={card.imageUrl}
               alt={card.title}
               fill
-              className="object-cover shadow-lg shadow-primary/20"
+              className="object-cover"
               data-ai-hint={card.imageHint}
             />
           ) : (

@@ -256,7 +256,7 @@ export function CardManagementTable() {
         </DialogContent>
       </Dialog>
       
-      <AlertDialog open={!!deletingCard} onOpenChange={(isOpen) => !isOpen && setDeletingCard(null)}>
+      <AlertDialog open={!!deletingCard} onOpenChange={(isOpen) => !isOpen && setDeletingUser(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
