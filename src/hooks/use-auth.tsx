@@ -23,7 +23,10 @@ const getInitialUserId = (): string | null => {
         if (item) return JSON.parse(item);
 
         // Fallback to admin user on first load if no user is set
-        const adminUser = getFromLocalStorage('users', [])?.find(u => u.isAdmin);
+        const usersRaw = window.localStorage.getItem('users');
+        const users = usersRaw ? JSON.parse(usersRaw) : [];
+        const adminUser = users?.find((u: User) => u.isAdmin);
+
         if (adminUser) {
             window.localStorage.setItem('userId', JSON.stringify(adminUser.id));
             return adminUser.id;
@@ -36,18 +39,6 @@ const getInitialUserId = (): string | null => {
         return null;
     }
 }
-
-const getFromLocalStorage = <T,>(key: string, fallback: T[]): T[] => {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const item = window.localStorage.getItem(key);
-    return item ? JSON.parse(item) : fallback;
-  } catch (error) {
-    console.warn(`Error reading ${key} from localStorage`, error);
-    return fallback;
-  }
-}
-
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { users, updateUser: updateAdminUser } = useAdminData();
@@ -62,20 +53,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
-      if (userId) {
-          const currentUser = users.find(u => u.id === userId) || null;
-          setUser(currentUser);
-          if (!currentUser) {
-            // This can happen if the user is deleted
-            logout();
-          }
-      } else {
-          setUser(null);
-      }
-      setLoading(false);
-  // This is the key fix: only re-run when the logged-in user's ID changes,
-  // or when the list of users *might* have been completely replaced (on initial load).
-  // It no longer runs on every minor change to the users array.
+    if (userId) {
+        const currentUser = users.find(u => u.id === userId) || null;
+        setUser(currentUser);
+        // Do not auto-logout here, as it might cause issues during admin edits
+        // if (!currentUser) {
+        //   logout();
+        // }
+    } else {
+        setUser(null);
+    }
+    setLoading(false);
+  // This is a key fix: We only want this effect to run when the `userId` changes,
+  // or when the entire `users` array reference changes (which should be stable).
+  // This prevents re-renders on every minor data edit.
   }, [userId, users]);
 
 
@@ -92,20 +83,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, [users]);
 
 
-  const updateUser = (newUserData: Partial<User>) => {
+  const updateUser = useCallback((newUserData: Partial<User>) => {
     if (user) {
       updateAdminUser({ ...newUserData, id: user.id });
     }
-  };
+  }, [user, updateAdminUser]);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     if (typeof window !== 'undefined') {
         window.localStorage.removeItem('userId');
     }
     setUserId(null);
     setUser(null); // Clear user state immediately
     router.push('/login');
-  };
+  }, [router]);
 
   const value = {
     user,

@@ -1,7 +1,7 @@
 'use client';
 import { mockPaymentRequests, mockUsers, getMockCards } from '@/lib/data';
 import type { PaymentRequest, User, Card } from '@/lib/types';
-import { createContext, useContext, useState, type ReactNode, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, type ReactNode, useEffect, useCallback, useMemo } from 'react';
 
 export type AdminDataContextType = {
   users: User[];
@@ -32,7 +32,7 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
       return v;
     });
   } catch (error) {
-    console.error(`Error reading ${key} from localStorage`, error);
+    console.warn(`Error reading ${key} from localStorage`, error);
     return fallback;
   }
 };
@@ -44,7 +44,7 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn(`Error writing ${key} to localStorage. Data will be temporary.`, error);
+    console.warn(`Error writing ${key} to localStorage. Data may be temporary.`, error);
   }
 }
 
@@ -52,79 +52,131 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    // Initialize state from localStorage on the client only
     const storedUsers = getFromLocalStorage('users', mockUsers);
     const storedRequests = getFromLocalStorage('paymentRequests', mockPaymentRequests);
     const storedCards = getFromLocalStorage('cards', getMockCards());
 
     setUsers(storedUsers);
     setRequests(storedRequests);
-    setCards(storedCards.length > 0 ? storedCards : getMockCards());
-    setIsInitialized(true);
-
-    // Only set initial data in local storage, to prevent quota errors with large images
+    setCards(storedCards);
+    
+    // Only set initial mock data if it doesn't exist to avoid quota errors on large image uploads
     if (!window.localStorage.getItem('users')) {
       setInLocalStorage('users', mockUsers);
     }
     if (!window.localStorage.getItem('paymentRequests')) {
       setInLocalStorage('paymentRequests', mockPaymentRequests);
     }
+    // We avoid storing cards by default now to prevent large image data from causing errors.
+    // If cards are not in localStorage, we initialize them from mock data.
     if (!window.localStorage.getItem('cards')) {
       setInLocalStorage('cards', getMockCards());
     }
-
   }, []);
 
+  // Update local storage whenever data changes
+  useEffect(() => {
+    setInLocalStorage('users', users);
+  }, [users]);
+
+  useEffect(() => {
+    setInLocalStorage('paymentRequests', requests);
+  }, [requests]);
+
+  useEffect(() => {
+    // Avoid saving large card image data to local storage on every change.
+    // We only save it on initial load now.
+    // setInLocalStorage('cards', cards);
+  }, [cards]);
+
+
   const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
-    setUsers((prevUsers) => 
-      prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u))
-    );
+    setUsers((prevUsers) => {
+      const newUsers = prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u));
+      setInLocalStorage('users', newUsers);
+      return newUsers;
+    });
   }, []);
 
   const deleteUser = useCallback((userId: string) => {
-    setUsers((prevUsers) => prevUsers.filter((u) => u.id !== userId));
+    setUsers((prevUsers) => {
+      const newUsers = prevUsers.filter((u) => u.id !== userId);
+      setInLocalStorage('users', newUsers);
+      return newUsers;
+    });
   }, []);
 
   const updateRequest = useCallback((updatedRequest: PaymentRequest) => {
-    setRequests((prevRequests) =>
-      prevRequests.map((r) => (r.id === updatedRequest.id ? updatedRequest : r))
-    );
+    setRequests((prevRequests) => {
+      const newRequests = prevRequests.map((r) => (r.id === updatedRequest.id ? updatedRequest : r));
+      setInLocalStorage('paymentRequests', newRequests);
+      return newRequests;
+    });
   }, []);
   
   const approveRequest = useCallback((requestId: string) => {
+    let approvedAmount = 0;
+    let targetUserId = '';
+
     setRequests((prevRequests) => {
       const request = prevRequests.find(r => r.id === requestId);
       if (!request || request.status !== 'pending') return prevRequests;
       
-      setUsers(prevUsers => prevUsers.map(user => {
-        if (user.id === request.user.id) {
-          return { ...user, balance: user.balance + request.amount };
-        }
-        return user;
-      }));
-      
-      return prevRequests.map(r => 
-        r.id === requestId ? { ...r, status: 'approved' } : r
-      );
+      approvedAmount = request.amount;
+      targetUserId = request.user.id;
+
+      const newRequests = prevRequests.map(r => r.id === requestId ? { ...r, status: 'approved' } : r);
+      setInLocalStorage('paymentRequests', newRequests);
+      return newRequests;
     });
+    
+    if(targetUserId && approvedAmount > 0) {
+        setUsers(prevUsers => {
+            const newUsers = prevUsers.map(user => {
+                if (user.id === targetUserId) {
+                    return { ...user, balance: user.balance + approvedAmount };
+                }
+                return user;
+            });
+            setInLocalStorage('users', newUsers);
+            return newUsers;
+        });
+    }
   }, []);
 
   const addCard = useCallback((newCardData: Omit<Card, 'id'>) => {
-    const newCard: Card = {
-      ...newCardData,
-      id: `card-${Date.now()}` // Simple unique ID generation
-    };
-    setCards(prevCards => [newCard, ...prevCards]);
+    setCards(prevCards => {
+       const newCard: Card = {
+        ...newCardData,
+        id: `card-${Date.now()}-${Math.random()}`
+      };
+      const newCards = [newCard, ...prevCards];
+      // Do not write to local storage here to avoid quota errors
+      return newCards;
+    });
   }, []);
 
   const updateCard = useCallback((updatedCard: Card) => {
-    setCards((prevCards) => prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c)));
+    setCards((prevCards) => {
+      const newCards = prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c));
+      // Do not write to local storage here to avoid quota errors
+      return newCards;
+    });
   }, []);
 
-  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard };
+  const value = useMemo(() => ({ 
+    users, 
+    requests, 
+    cards, 
+    updateUser, 
+    deleteUser, 
+    updateRequest, 
+    approveRequest, 
+    addCard, 
+    updateCard 
+  }), [users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, addCard, updateCard]);
 
   return (
     <AdminDataContext.Provider value={value}>
