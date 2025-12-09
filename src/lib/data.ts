@@ -43,7 +43,7 @@ export const mockUsers: User[] = [
     bio: 'Card game champion.',
     balance: 850.00,
     isAdmin: false,
-    status: 'blocked',
+    status: 'active',
   },
   {
     id: 'user-4',
