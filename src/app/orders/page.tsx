@@ -49,7 +49,7 @@ export default function OrdersPage() {
                       src={order.card.imageUrl}
                       alt={order.card.title}
                       fill
-                      className="object-cover"
+                      className="object-cover shadow-lg shadow-primary/20"
                     />
                   </div>
                   <CardTitle className="pt-4">{order.card.title}</CardTitle>
@@ -86,7 +86,7 @@ export default function OrdersPage() {
                 alt="Opened Card"
                 width={300}
                 height={200}
-                className="rounded-lg object-cover animate-in fade-in zoom-in-90 duration-500"
+                className="rounded-lg object-cover animate-in fade-in zoom-in-90 duration-500 shadow-lg shadow-primary/20"
                 data-ai-hint={openedCardImage.imageHint}
               />
             )}

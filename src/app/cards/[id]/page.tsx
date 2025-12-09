@@ -77,7 +77,7 @@ export default function CardPurchasePage({ params }: { params: { id: string } })
               src={card.imageUrl}
               alt={card.title}
               fill
-              className="object-cover"
+              className="object-cover shadow-lg shadow-primary/20"
               data-ai-hint={card.imageHint}
             />
           </div>
