@@ -15,7 +15,7 @@ export default function WorkManagementPage() {
                 </Link>
                 </Button>
                 <h2 className="text-3xl font-bold tracking-tight">
-                Work Management
+                Add New Card
                 </h2>
             </div>
             <CardManagement />

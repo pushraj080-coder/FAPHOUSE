@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog, ClipboardCheck } from 'lucide-react';
+import { Users, CreditCard, DollarSign, LifeBuoy, Wrench, UserCog, ClipboardCheck, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
 
 const Page = () => {
@@ -82,7 +82,7 @@ const Page = () => {
               <Card className="hover:border-primary transition-colors">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Wrench /> Work Management
+                    <Wrench /> Add New Card
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -99,6 +99,18 @@ const Page = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">Approve or reject user deposits.</p>
+                </CardContent>
+              </Card>
+            </Link>
+             <Link href="/admin/cards">
+              <Card className="hover:border-primary transition-colors">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <LayoutGrid /> Card Management
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">View and edit existing cards.</p>
                 </CardContent>
               </Card>
             </Link>

@@ -91,7 +91,7 @@ export function CardManagement() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Work Management</CardTitle>
+        <CardTitle>Add New Card</CardTitle>
         <CardDescription>Add a new card to the marketplace.</CardDescription>
       </CardHeader>
       <CardContent>
