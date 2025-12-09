@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Poppins', 'sans-serif'],
+        body: ['Jost', 'sans-serif'],
         headline: ['Caveat', 'cursive'],
         display: ['Goldman', 'sans-serif'],
         'science-gothic': ['"Science Gothic"', 'sans-serif'],
