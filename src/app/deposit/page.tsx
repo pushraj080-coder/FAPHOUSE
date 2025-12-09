@@ -63,7 +63,7 @@ export default function DepositPage() {
           <TabsContent value="crypto">
             <Card>
               <CardHeader>
-                <CardTitle>Crypto Transfer</CardTitle>
+                <CardTitle className="font-science-gothic text-2xl">Crypto Transfer</CardTitle>
                 <CardDescription>Deposit using your cryptocurrency wallet.</CardDescription>
               </CardHeader>
               <CardContent>
@@ -93,7 +93,7 @@ export default function DepositPage() {
           <TabsContent value="giftcard">
             <Card>
               <CardHeader>
-                <CardTitle>Pay With Gift Card</CardTitle>
+                <CardTitle className="font-science-gothic text-2xl">Pay With Gift Card</CardTitle>
                 <CardDescription>Redeem a gift card to add funds to your account.</CardDescription>
               </CardHeader>
               <CardContent>
