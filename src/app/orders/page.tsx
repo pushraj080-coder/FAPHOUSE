@@ -37,7 +37,7 @@ export default function OrdersPage() {
   return (
     <>
       <main className="container mx-auto px-4 py-8">
-        <button onClick={() => router.back()} className="flex items-center text-3xl font-bold font-headline text-primary mb-6 hover:text-primary-foreground transition-colors">
+        <button onClick={() => router.back()} className="flex items-center text-3xl font-bold font-science-gothic text-primary mb-6 hover:text-primary-foreground transition-colors">
           <ArrowLeft className="mr-2 h-6 w-6" />
           My Orders
         </button>
