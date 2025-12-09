@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DollarSign, Briefcase, Users, Star } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { useCurrency } from '@/contexts/currency-context';
+import { cn } from '@/lib/utils';
 
 export function StatsCards() {
   const { user } = useAuth();
@@ -40,7 +41,14 @@ export function StatsCards() {
       {stats.map((stat) => (
         <Card key={stat.title}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
+            <CardTitle
+              className={cn(
+                'text-sm font-medium',
+                stat.title === 'Balance' && 'font-science-gothic text-base tracking-widest'
+              )}
+            >
+              {stat.title}
+            </CardTitle>
             {stat.icon}
           </CardHeader>
           <CardContent className="flex flex-col items-center">
