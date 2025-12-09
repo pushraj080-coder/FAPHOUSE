@@ -44,9 +44,10 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 
 export function AdminDataProvider({ children }: { children: ReactNode }) {
   const { user: authUser, updateUser: updateAuthUser } = useAuth();
-  const [users, setUsers] = useState<User[]>([]);
-  const [requests, setRequests] = useState<PaymentRequest[]>([]);
-  const [cards, setCards] = useState<Card[]>([]);
+
+  const [users, setUsers] = useState<User[]>(() => getFromLocalStorage('users', mockUsers));
+  const [requests, setRequests] = useState<PaymentRequest[]>(() => getFromLocalStorage('paymentRequests', mockPaymentRequests));
+  const [cards, setCards] = useState<Card[]>(() => getFromLocalStorage('cards', getMockCards()));
 
   useEffect(() => {
     setUsers(getFromLocalStorage('users', mockUsers));
@@ -56,13 +57,11 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setInLocalStorage('users', users);
-    // Sync auth user if it exists in the updated users list
     if (authUser) {
       const latestAuthUserData = users.find(u => u.id === authUser.id);
       if (latestAuthUserData) {
-        // Prevent infinite loops by checking if data is actually different
         if (JSON.stringify(latestAuthUserData) !== JSON.stringify(authUser)) {
-          updateAuthUser(latestAuthUserData);
+          updateAuthUser(latestAuthUserData, false); // Don't write back to LS from auth
         }
       }
     }

@@ -1,5 +1,4 @@
 'use client';
-
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -8,10 +7,30 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { useEffect, useState } from 'react';
 
 export default function ProfilePage() {
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, loading } = useAuth();
   const { toast } = useToast();
+  
+  // Local state to manage form inputs, synced with user context
+  const [name, setName] = useState(user?.name || '');
+  const [bio, setBio] = useState(user?.bio || '');
+
+  useEffect(() => {
+    if (user) {
+      setName(user.name);
+      setBio(user.bio);
+    }
+  }, [user]);
+
+  if (loading) {
+    return (
+      <main className="container mx-auto px-4 py-8">
+        <p>Loading profile...</p>
+      </main>
+    );
+  }
 
   if (!user) {
     return (
@@ -31,6 +50,10 @@ export default function ProfilePage() {
       reader.onload = (event) => {
         const newAvatarUrl = event.target?.result as string;
         updateUser({ avatarUrl: newAvatarUrl });
+        toast({
+          title: 'Avatar Updated!',
+          description: 'Your new profile picture has been saved.',
+        });
       };
       reader.readAsDataURL(e.target.files[0]);
     }
@@ -38,12 +61,7 @@ export default function ProfilePage() {
 
   const handleSaveChanges = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name') as string;
-    const bio = formData.get('bio') as string;
-    
     updateUser({ name, bio });
-
     toast({
       title: 'Profile Updated!',
       description: 'Your changes have been saved successfully.',
@@ -70,7 +88,7 @@ export default function ProfilePage() {
             <form onSubmit={handleSaveChanges} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
-                <Input id="name" name="name" defaultValue={user.name} />
+                <Input id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="picture">Profile Picture</Label>
@@ -82,7 +100,8 @@ export default function ProfilePage() {
                 <Textarea
                   id="bio"
                   name="bio"
-                  defaultValue={user.bio}
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
                   placeholder="Tell us a little about yourself"
                   className="min-h-[100px]"
                 />

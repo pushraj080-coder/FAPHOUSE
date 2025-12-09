@@ -6,7 +6,7 @@ import type { User } from '@/lib/types';
 type AuthContextType = {
   user: User | null;
   loading: boolean;
-  updateUser: (newUserData: Partial<User>) => void;
+  updateUser: (newUserData: Partial<User>, writeToLocalStorage?: boolean) => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -41,35 +41,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // This effect runs only once on the client to initialize the user state from localStorage
     setUser(getInitialUser());
     setLoading(false);
   }, []);
 
-  const updateUser = (newUserData: Partial<User>) => {
-    if (user) {
-      const updatedUser = { ...user, ...newUserData };
+  const updateUser = (newUserData: Partial<User>, writeToLocalStorage = true) => {
+    if (user || newUserData) {
+      const updatedUser = { ...(user as User), ...newUserData };
       setUser(updatedUser);
-      try {
-        window.localStorage.setItem('user', JSON.stringify(updatedUser));
-      } catch (error) {
-        console.error('Error saving user to localStorage', error);
+      if (writeToLocalStorage && typeof window !== 'undefined') {
+        try {
+          const allUsers = JSON.parse(localStorage.getItem('users') || '[]');
+          const userIndex = allUsers.findIndex((u: User) => u.id === updatedUser.id);
+          if (userIndex !== -1) {
+            allUsers[userIndex] = updatedUser;
+            localStorage.setItem('users', JSON.stringify(allUsers));
+          }
+          localStorage.setItem('user', JSON.stringify(updatedUser));
+
+        } catch (error) {
+          console.error('Error saving user to localStorage', error);
+        }
       }
     }
   };
-
-  useEffect(() => {
-    // This effect synchronizes the 'user' state with localStorage whenever it changes.
-    try {
-        if (user) {
-            localStorage.setItem('user', JSON.stringify(user));
-        } else {
-            localStorage.removeItem('user');
-        }
-    } catch (error) {
-        console.error('Error saving user to localStorage on change', error);
-    }
-  }, [user]);
 
   const value = {
     user,
