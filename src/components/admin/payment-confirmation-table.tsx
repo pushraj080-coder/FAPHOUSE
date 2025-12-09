@@ -37,8 +37,9 @@ export function PaymentConfirmationTable() {
     if(request) {
       updateRequest({ ...request, status: 'rejected' });
        toast({
-        title: `Request rejected`,
+        title: `Payment Failed`,
         description: `The payment request has been rejected.`,
+        variant: "destructive"
       });
     }
   };
