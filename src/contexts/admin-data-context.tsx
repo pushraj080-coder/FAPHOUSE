@@ -1,14 +1,13 @@
 'use client';
 import { mockPaymentRequests, mockUsers, getMockCards } from '@/lib/data';
 import type { PaymentRequest, User, Card } from '@/lib/types';
-import { createContext, useContext, useState, type ReactNode, useEffect } from 'react';
-import { useAuth } from '@/hooks/use-auth';
+import { createContext, useContext, useState, type ReactNode, useEffect, useCallback } from 'react';
 
 export type AdminDataContextType = {
   users: User[];
   requests: PaymentRequest[];
   cards: Card[];
-  updateUser: (user: User) => void;
+  updateUser: (user: Partial<User> & { id: string }) => void;
   deleteUser: (userId: string) => void;
   updateRequest: (request: PaymentRequest) => void;
   approveRequest: (requestId: string) => void;
@@ -49,47 +48,51 @@ const setInLocalStorage = <T,>(key: string, value: T) => {
 }
 
 export function AdminDataProvider({ children }: { children: ReactNode }) {
-  const { user: authUser, updateUser: updateAuthUser } = useAuth();
-
   const [users, setUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     // Initialize state from localStorage on the client only
     setUsers(getFromLocalStorage('users', mockUsers));
     setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
-    setCards(getFromLocalStorage('cards', getMockCards()));
+    setCards(getFromLocalStorage('cards', []));
+    setIsInitialized(true);
   }, []);
-
-
-  useEffect(() => {
-    setInLocalStorage('users', users);
-  }, [users]);
   
   useEffect(() => {
-     if (authUser) {
-      const latestAuthUserData = users.find(u => u.id === authUser.id);
-      if (latestAuthUserData && JSON.stringify(latestAuthUserData) !== JSON.stringify(authUser)) {
-          updateAuthUser(latestAuthUserData, false);
-      }
+    if(isInitialized){
+        setCards(getMockCards());
     }
-  }, [users, authUser, updateAuthUser]);
+  }, [isInitialized]);
+
 
   useEffect(() => {
-    setInLocalStorage('paymentRequests', requests)
-  }, [requests]);
+    if (isInitialized) {
+      setInLocalStorage('users', users);
+    }
+  }, [users, isInitialized]);
+
+  useEffect(() => {
+    if (isInitialized) {
+      setInLocalStorage('paymentRequests', requests);
+    }
+  }, [requests, isInitialized]);
   
   useEffect(() => {
-    if (cards.length > 0) {
+    if (isInitialized && cards.length > 0) {
       setInLocalStorage('cards', cards);
     }
-  }, [cards]);
+  }, [cards, isInitialized]);
 
 
-  const updateUser = (updatedUser: User) => {
-    setUsers((prevUsers) => prevUsers.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
-  };
+  const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
+    setUsers((prevUsers) => {
+      const newUsers = prevUsers.map((u) => (u.id === updatedUserData.id ? { ...u, ...updatedUserData } : u));
+      return newUsers;
+    });
+  }, []);
 
   const deleteUser = (userId: string) => {
     setUsers((prevUsers) => prevUsers.filter((u) => u.id !== userId));
@@ -121,9 +124,10 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setCards((prevCards) => prevCards.map((c) => (c.id === updatedCard.id ? updatedCard : c)));
   };
 
+  const value = { users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard, isInitialized };
 
   return (
-    <AdminDataContext.Provider value={{ users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard }}>
+    <AdminDataContext.Provider value={value}>
       {children}
     </AdminDataContext.Provider>
   );

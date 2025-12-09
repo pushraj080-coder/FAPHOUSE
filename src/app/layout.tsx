@@ -33,8 +33,8 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased',
         )}
       >
-        <AuthProvider>
-          <AdminDataProvider>
+        <AdminDataProvider>
+          <AuthProvider>
             <CurrencyProvider>
                 <div className="relative flex min-h-screen flex-col">
                   <Header />
@@ -43,8 +43,8 @@ export default function RootLayout({
                 </div>
               <Toaster />
             </CurrencyProvider>
-          </AdminDataProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </AdminDataProvider>
       </body>
     </html>
   );

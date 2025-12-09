@@ -1,68 +1,67 @@
 'use client';
 import { useState, useContext, createContext, type ReactNode, useEffect } from 'react';
-import { mockUsers } from '@/lib/data';
+import { useAdminData } from '@/contexts/admin-data-context';
 import type { User } from '@/lib/types';
 
 type AuthContextType = {
   user: User | null;
   loading: boolean;
-  updateUser: (newUserData: Partial<User>, writeToLocalStorage?: boolean) => void;
+  updateUser: (newUserData: Partial<User>) => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Function to get the initial user from localStorage or fallback to mock data
-const getInitialUser = (): User | null => {
-  if (typeof window === 'undefined') {
-    return null; // Return null on server
-  }
-  try {
-    const item = window.localStorage.getItem('user');
-    if (item) return JSON.parse(item);
-
-    const initialUser = mockUsers.find(u => u.isAdmin);
-    if(initialUser) {
-      window.localStorage.setItem('user', JSON.stringify(initialUser));
-      return initialUser;
+const getInitialUserId = (): string | null => {
+    if (typeof window === 'undefined') {
+        return null;
     }
-    
-    return null;
+    try {
+        const item = window.localStorage.getItem('userId');
+        if (item) return JSON.parse(item);
 
+        const adminUser = getFromLocalStorage('users', [])?.find(u => u.isAdmin);
+        if (adminUser) {
+            window.localStorage.setItem('userId', JSON.stringify(adminUser.id));
+            return adminUser.id;
+        }
+
+        return null;
+
+    } catch (error) {
+        console.error('Error reading userId from localStorage', error);
+        return null;
+    }
+}
+
+const getFromLocalStorage = <T,>(key: string, fallback: T[]): T[] => {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const item = window.localStorage.getItem(key);
+    return item ? JSON.parse(item) : fallback;
   } catch (error) {
-    console.error('Error reading user from localStorage', error);
-    const initialUser = mockUsers.find(u => u.isAdmin);
-    return initialUser || null;
+    console.warn(`Error reading ${key} from localStorage`, error);
+    return fallback;
   }
-};
+}
 
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const { users, updateUser: updateAdminUser, isInitialized } = useAdminData();
+  const [userId, setUserId] = useState<string | null>(getInitialUserId());
   const [loading, setLoading] = useState(true);
 
+  const user = users.find(u => u.id === userId) || null;
+  
   useEffect(() => {
-    setUser(getInitialUser());
-    setLoading(false);
-  }, []);
+    if (isInitialized) {
+      setLoading(false);
+    }
+  }, [isInitialized]);
 
-  const updateUser = (newUserData: Partial<User>, writeToLocalStorage = true) => {
-    if (user || newUserData) {
-      const updatedUser = { ...(user as User), ...newUserData };
-      setUser(updatedUser);
-      if (writeToLocalStorage && typeof window !== 'undefined') {
-        try {
-          const allUsers = JSON.parse(localStorage.getItem('users') || '[]');
-          const userIndex = allUsers.findIndex((u: User) => u.id === updatedUser.id);
-          if (userIndex !== -1) {
-            allUsers[userIndex] = updatedUser;
-            localStorage.setItem('users', JSON.stringify(allUsers));
-          }
-          localStorage.setItem('user', JSON.stringify(updatedUser));
 
-        } catch (error) {
-          console.error('Error saving user to localStorage', error);
-        }
-      }
+  const updateUser = (newUserData: Partial<User>) => {
+    if (userId) {
+      updateAdminUser({ ...newUserData, id: userId });
     }
   };
 

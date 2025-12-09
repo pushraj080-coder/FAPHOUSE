@@ -7,22 +7,15 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export default function ProfilePage() {
   const { user, updateUser, loading } = useAuth();
   const { toast } = useToast();
   
-  // Local state to manage form inputs, synced with user context
-  const [name, setName] = useState(user?.name || '');
-  const [bio, setBio] = useState(user?.bio || '');
-
-  useEffect(() => {
-    if (user) {
-      setName(user.name);
-      setBio(user.bio);
-    }
-  }, [user]);
+  // Use a key to force re-render of the form when the user data changes
+  // This avoids complex state synchronization
+  const [formKey, setFormKey] = useState(Date.now());
 
   if (loading) {
     return (
@@ -54,6 +47,7 @@ export default function ProfilePage() {
           title: 'Avatar Updated!',
           description: 'Your new profile picture has been saved.',
         });
+        setFormKey(Date.now()); // Re-mount the form to show new data
       };
       reader.readAsDataURL(e.target.files[0]);
     }
@@ -61,11 +55,17 @@ export default function ProfilePage() {
 
   const handleSaveChanges = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const bio = formData.get('bio') as string;
+
     updateUser({ name, bio });
+
     toast({
       title: 'Profile Updated!',
       description: 'Your changes have been saved successfully.',
     });
+    setFormKey(Date.now()); // Re-mount the form to show new data
   };
 
   return (
@@ -85,10 +85,10 @@ export default function ProfilePage() {
             </div>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSaveChanges} className="space-y-6">
+            <form key={formKey} onSubmit={handleSaveChanges} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
-                <Input id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} />
+                <Input id="name" name="name" defaultValue={user.name} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="picture">Profile Picture</Label>
@@ -100,8 +100,7 @@ export default function ProfilePage() {
                 <Textarea
                   id="bio"
                   name="bio"
-                  value={bio}
-                  onChange={(e) => setBio(e.target.value)}
+                  defaultValue={user.bio}
                   placeholder="Tell us a little about yourself"
                   className="min-h-[100px]"
                 />
