@@ -18,6 +18,7 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Check, X } from 'lucide-react';
 import { useAdminData } from '@/contexts/admin-data-context';
+import { ClientFormattedDate } from '@/components/client-formatted-date';
 
 export function PaymentConfirmationTable() {
   const { requests, updateRequest, approveRequest } = useAdminData();
@@ -86,7 +87,9 @@ export function PaymentConfirmationTable() {
                   </TableCell>
                   <TableCell>{convertPrice(request.amount)}</TableCell>
                   <TableCell>{request.type}</TableCell>
-                  <TableCell>{new Date(request.date).toLocaleString()}</TableCell>
+                  <TableCell>
+                    <ClientFormattedDate date={request.date} />
+                  </TableCell>
                   <TableCell>
                     <Badge variant={getStatusVariant(request.status)}>{request.status}</Badge>
                   </TableCell>
