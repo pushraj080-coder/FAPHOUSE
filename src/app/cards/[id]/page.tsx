@@ -1,30 +1,34 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useCurrency } from '@/contexts/currency-context';
 import { useAuth } from '@/hooks/use-auth.tsx';
-import { getMockCards } from '@/lib/data';
 import type { Card as CardType } from '@/lib/types';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { useAdminData } from '@/contexts/admin-data-context';
 
-export default function CardPurchasePage({ params }: { params: { id: string } }) {
+export default function CardPurchasePage() {
+  const params = useParams();
+  const { cards: allCards } = useAdminData();
   const [card, setCard] = useState<CardType | undefined>(undefined);
   const [quantity, setQuantity] = useState(1);
   const { toast } = useToast();
   const router = useRouter();
   const { convertPrice, currency } = useCurrency();
   const { user } = useAuth();
+  const cardId = params.id as string;
 
   useEffect(() => {
-    const allCards = getMockCards();
-    const foundCard = allCards.find((c) => c.id === params.id);
-    setCard(foundCard);
-  }, [params.id]);
+    if (cardId && allCards.length > 0) {
+      const foundCard = allCards.find((c) => c.id === cardId);
+      setCard(foundCard);
+    }
+  }, [cardId, allCards]);
 
   if (!card) {
     // Render a loading state or return null until the card is found.
