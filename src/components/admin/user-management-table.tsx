@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { mockUsers } from "@/lib/data";
 import { useCurrency } from "@/contexts/currency-context";
 import { MoreHorizontal } from "lucide-react";
 import {
@@ -21,8 +20,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAdminData } from "@/contexts/admin-data-context";
 
 export function UserManagementTable() {
+  const { users } = useAdminData();
   const { convertPrice } = useCurrency();
 
   return (
@@ -45,7 +46,7 @@ export function UserManagementTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockUsers.map((user) => (
+            {users.map((user) => (
               <TableRow key={user.id}>
                 <TableCell className="font-medium">{user.name}</TableCell>
                 <TableCell>{user.email}</TableCell>

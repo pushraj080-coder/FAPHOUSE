@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import {
   Table,
   TableBody,
@@ -11,7 +10,6 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { mockPaymentRequests } from "@/lib/data";
 import type { PaymentRequest } from "@/lib/types";
 import { useCurrency } from "@/contexts/currency-context";
 import { Badge } from "@/components/ui/badge";
@@ -19,21 +17,30 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Check, X } from 'lucide-react';
+import { useAdminData } from '@/contexts/admin-data-context';
 
 export function PaymentConfirmationTable() {
-  const [requests, setRequests] = useState<PaymentRequest[]>(mockPaymentRequests);
+  const { requests, updateRequest, approveRequest } = useAdminData();
   const { convertPrice } = useCurrency();
   const { toast } = useToast();
 
-  const handleAction = (id: string, newStatus: 'approved' | 'rejected') => {
-    // In a real app, this would be a server action.
-    setRequests(prevRequests =>
-      prevRequests.map(r => (r.id === id ? { ...r, status: newStatus } : r))
-    );
+  const handleApprove = (id: string) => {
+    approveRequest(id);
     toast({
-      title: `Request ${newStatus}`,
-      description: `The payment request has been ${newStatus}.`,
+      title: `Request approved`,
+      description: `The payment request has been approved and the user's balance has been updated.`,
     });
+  };
+
+  const handleReject = (id: string) => {
+    const request = requests.find(r => r.id === id);
+    if(request) {
+      updateRequest({ ...request, status: 'rejected' });
+       toast({
+        title: `Request rejected`,
+        description: `The payment request has been rejected.`,
+      });
+    }
   };
 
   const getStatusVariant = (status: PaymentRequest['status']) => {
@@ -100,7 +107,7 @@ export function PaymentConfirmationTable() {
                       size="icon"
                       variant="outline"
                       className="mr-2 text-green-500 hover:bg-green-500/10"
-                      onClick={() => handleAction(request.id, 'approved')}
+                      onClick={() => handleApprove(request.id)}
                     >
                       <Check className="h-4 w-4" />
                     </Button>
@@ -108,7 +115,7 @@ export function PaymentConfirmationTable() {
                       size="icon"
                       variant="outline"
                       className="text-red-500 hover:bg-red-500/10"
-                      onClick={() => handleAction(request.id, 'rejected')}
+                      onClick={() => handleReject(request.id)}
                     >
                       <X className="h-4 w-4" />
                     </Button>

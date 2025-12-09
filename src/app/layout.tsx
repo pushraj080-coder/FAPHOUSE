@@ -6,6 +6,7 @@ import { CurrencyProvider } from '@/contexts/currency-context';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { AuthProvider } from '@/hooks/use-auth.tsx';
+import { AdminDataProvider } from '@/contexts/admin-data-context';
 
 export const metadata: Metadata = {
   title: 'CardTrade',
@@ -33,14 +34,16 @@ export default function RootLayout({
         )}
       >
         <AuthProvider>
-          <CurrencyProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <div className="flex-1">{children}</div>
-              <Footer />
-            </div>
-            <Toaster />
-          </CurrencyProvider>
+          <AdminDataProvider>
+            <CurrencyProvider>
+              <div className="relative flex min-h-screen flex-col">
+                <Header />
+                <div className="flex-1">{children}</div>
+                <Footer />
+              </div>
+              <Toaster />
+            </CurrencyProvider>
+          </AdminDataProvider>
         </AuthProvider>
       </body>
     </html>
