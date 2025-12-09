@@ -1,6 +1,7 @@
 'use client';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Bell } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Bell, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const notifications = [
     {
@@ -27,9 +28,14 @@ const notifications = [
 ]
 
 export default function NotificationsPage() {
+  const router = useRouter();
+  
   return (
     <main className="container mx-auto px-4 py-8 max-w-2xl">
-      <h1 className="text-3xl font-bold font-headline text-primary mb-6">Notifications</h1>
+      <button onClick={() => router.back()} className="flex items-center text-3xl font-bold font-headline text-primary mb-6 hover:text-primary-foreground transition-colors">
+        <ArrowLeft className="mr-2 h-6 w-6" />
+        Notifications
+      </button>
        <Card>
         <CardContent className="p-0">
             <div className="space-y-4">
