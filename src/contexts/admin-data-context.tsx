@@ -8,6 +8,7 @@ export type AdminDataContextType = {
   requests: PaymentRequest[];
   cards: Card[];
   updateUser: (user: User) => void;
+  deleteUser: (userId: string) => void;
   updateRequest: (request: PaymentRequest) => void;
   approveRequest: (requestId: string) => void;
   updateCard: (card: Card) => void;
@@ -70,6 +71,10 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     setUsers((prevUsers) => prevUsers.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
   };
 
+  const deleteUser = (userId: string) => {
+    setUsers((prevUsers) => prevUsers.filter((u) => u.id !== userId));
+  };
+
   const updateRequest = (updatedRequest: PaymentRequest) => {
     setRequests((prevRequests) =>
       prevRequests.map((r) => (r.id === updatedRequest.id ? updatedRequest : r))
@@ -100,7 +105,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
 
   return (
-    <AdminDataContext.Provider value={{ users, requests, cards, updateUser, updateRequest, approveRequest, updateCard }}>
+    <AdminDataContext.Provider value={{ users, requests, cards, updateUser, deleteUser, updateRequest, approveRequest, updateCard }}>
       {children}
     </AdminDataContext.Provider>
   );

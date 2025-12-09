@@ -21,6 +21,16 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useAdminData } from "@/contexts/admin-data-context";
 import type { User } from "@/lib/types";
@@ -33,10 +43,11 @@ import { useAuth } from "@/hooks/use-auth";
 
 export function UserManagementTable() {
   const { user: loggedInUser, updateUser: updateAuthUser } = useAuth();
-  const { users, updateUser: updateAdminUser } = useAdminData();
+  const { users, updateUser: updateAdminUser, deleteUser } = useAdminData();
   const { convertPrice } = useCurrency();
   const { toast } = useToast();
   const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [deletingUser, setDeletingUser] = useState<User | null>(null);
   const [balanceAdjustment, setBalanceAdjustment] = useState(0);
 
   const openEditModal = (user: User) => {
@@ -77,6 +88,27 @@ export function UserManagementTable() {
       description: `${editingUser.name}'s profile has been successfully updated.`,
     });
     setEditingUser(null);
+  };
+
+  const handleDeleteUser = () => {
+    if (!deletingUser) return;
+
+    if (loggedInUser && loggedInUser.id === deletingUser.id) {
+      toast({
+        title: "Action Forbidden",
+        description: "You cannot delete your own account from the admin panel.",
+        variant: "destructive",
+      });
+      setDeletingUser(null);
+      return;
+    }
+
+    deleteUser(deletingUser.id);
+    toast({
+      title: "User Deleted",
+      description: `User ${deletingUser.name} has been permanently deleted.`,
+    });
+    setDeletingUser(null);
   };
 
   const toggleUserStatus = (user: User) => {
@@ -143,11 +175,11 @@ export function UserManagementTable() {
                         <DropdownMenuItem onClick={() => openEditModal(user)}>Edit Balance</DropdownMenuItem>
                         <DropdownMenuSeparator />
                         {user.status === 'active' ? (
-                           <DropdownMenuItem onClick={() => toggleUserStatus(user)} className="text-red-500">Block User</DropdownMenuItem>
+                           <DropdownMenuItem onClick={() => toggleUserStatus(user)} className="focus:bg-red-500/10 focus:text-red-500">Block User</DropdownMenuItem>
                         ) : (
                            <DropdownMenuItem onClick={() => toggleUserStatus(user)}>Unblock User</DropdownMenuItem>
                         )}
-                        <DropdownMenuItem disabled>Delete User</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setDeletingUser(user)} className="text-red-500 focus:bg-red-500/10 focus:text-red-500">Delete User</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -212,6 +244,21 @@ export function UserManagementTable() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      
+      <AlertDialog open={!!deletingUser} onOpenChange={(isOpen) => !isOpen && setDeletingUser(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the account for <span className="font-semibold">{deletingUser?.name}</span> and remove their data from our servers.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteUser} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
