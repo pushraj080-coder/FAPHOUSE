@@ -46,7 +46,7 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
         return `${convertedPrice.toFixed(8)} ${currentCurrency.symbol}`;
     }
 
-    return new Intl.NumberFormat(undefined, formatOptions).format(convertedPrice);
+    return new Intl.NumberFormat('en-US', formatOptions).format(convertedPrice);
   };
 
   const value = useMemo(() => ({
