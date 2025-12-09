@@ -44,7 +44,7 @@ export function StatsCards() {
             <CardTitle
               className={cn(
                 'text-sm font-medium',
-                stat.title === 'Balance' && 'font-science-gothic text-base tracking-widest'
+                'font-science-gothic text-base tracking-widest'
               )}
             >
               {stat.title}
