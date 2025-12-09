@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useCurrency } from "@/contexts/currency-context";
 import type { Card as CardType } from '@/lib/types';
-import { MoreHorizontal, UploadCloud, X } from 'lucide-react';
+import { MoreHorizontal, UploadCloud, X, ImageIcon } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -148,8 +148,14 @@ export function CardManagementTable() {
               {cards.map((card) => (
                 <TableRow key={card.id}>
                   <TableCell>
-                    <div className="relative h-10 w-16 rounded-md overflow-hidden">
-                      <Image src={card.imageUrl} alt={card.title} fill className="object-cover" />
+                    <div className="relative h-10 w-16 rounded-md overflow-hidden bg-muted">
+                      {card.imageUrl ? (
+                        <Image src={card.imageUrl} alt={card.title} fill className="object-cover" />
+                      ) : (
+                        <div className="flex items-center justify-center h-full">
+                          <ImageIcon className="h-5 w-5 text-muted-foreground" />
+                        </div>
+                      )}
                     </div>
                   </TableCell>
                   <TableCell className="font-medium">{card.title}</TableCell>

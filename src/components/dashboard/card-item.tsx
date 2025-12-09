@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useCurrency } from '@/contexts/currency-context';
 import type { Card as CardType } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { ImageIcon } from 'lucide-react';
 
 interface CardItemProps {
   card: CardType;
@@ -24,14 +25,20 @@ export function CardItem({ card, index }: CardItemProps) {
       style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'backwards' }}
     >
       <CardHeader className="p-0">
-        <div className="aspect-video relative">
-          <Image
-            src={card.imageUrl}
-            alt={card.title}
-            fill
-            className="object-cover shadow-lg shadow-primary/20"
-            data-ai-hint={card.imageHint}
-          />
+        <div className="aspect-video relative bg-muted">
+          {card.imageUrl ? (
+            <Image
+              src={card.imageUrl}
+              alt={card.title}
+              fill
+              className="object-cover shadow-lg shadow-primary/20"
+              data-ai-hint={card.imageHint}
+            />
+          ) : (
+            <div className="flex items-center justify-center h-full">
+              <ImageIcon className="h-10 w-10 text-muted-foreground" />
+            </div>
+          )}
         </div>
       </CardHeader>
       <CardContent className="flex-grow p-4">
