@@ -35,7 +35,7 @@ export function CardItem({ card, index }: CardItemProps) {
         </div>
       </CardHeader>
       <CardContent className="flex-grow p-4">
-        <CardTitle className="text-lg">{card.title}</CardTitle>
+        <CardTitle className="text-lg font-science-gothic tracking-widest">{card.title}</CardTitle>
         <CardDescription className="mt-2 text-sm text-muted-foreground">{card.description}</CardDescription>
       </CardContent>
       <CardFooter className="p-4 flex justify-between items-center">
