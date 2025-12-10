@@ -27,7 +27,7 @@ export function Header() {
         
         <div className="flex-1 flex justify-center">
            <Link href="/">
-             <span className="font-bold font-science-gothic text-xl">Flean Cc Shop</span>
+             <span className="font-science-gothic text-2xl font-bold uppercase tracking-widest text-foreground [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">Flean Cc Shop</span>
           </Link>
         </div>
 
