@@ -22,11 +22,13 @@ export function Header() {
                 data-ai-hint={logo.imageHint}
               />
             )}
-            <span className="font-bold font-science-gothic text-xl">Flean Cc Shop</span>
           </Link>
         </div>
         
         <div className="flex-1 flex justify-center">
+           <Link href="/">
+             <span className="font-bold font-science-gothic text-xl">Flean Cc Shop</span>
+          </Link>
         </div>
 
         <div className="flex items-center justify-end space-x-4">
