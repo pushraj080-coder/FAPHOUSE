@@ -25,6 +25,13 @@ export default function AboutPage() {
                 <p>
                     Whether you are a seasoned collector or just starting your journey, Flean Cc Shop is here to provide you with top-tier assets and a seamless trading experience. Thank you for being a part of our community!
                 </p>
+
+                <div className="pt-4">
+                  <h3 className="text-xl font-bold font-science-gothic text-primary mb-2">About Falence.cc</h3>
+                  <p>
+                    At Falence.cc, we want to clarify that our platform is dedicated to providing high-quality career courses. Please don’t misinterpret our name—Falence.cc is not involved in any illegal activities. Instead, we offer expertly crafted courses designed to help you advance your career. The name “Falence.cc” combines my name, “Falence,” with “cc,” which stands for Career Courses, and “Shop,” indicating that this is a place to find valuable educational resources. Rest assured, there is nothing illegal here. When you purchase a course, you will receive a YouTube video link, granting you access to comprehensive learning material to boost your career and enhance your earning potential.
+                  </p>
+                </div>
             </CardContent>
         </Card>
     </main>
