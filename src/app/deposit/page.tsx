@@ -10,8 +10,25 @@ import { useToast } from '@/hooks/use-toast';
 import { Copy } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { useAdminData } from '@/contexts/admin-data-context';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const CRYPTO_ADDRESS = 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh';
+
+type FormData = {
+  amount: number;
+  type: 'Crypto Transfer' | 'Gift Card';
+  proofUrl: string;
+};
 
 export default function DepositPage() {
   const { toast } = useToast();
@@ -20,6 +37,8 @@ export default function DepositPage() {
   const { addRequest } = useAdminData();
   const [cryptoProofPreview, setCryptoProofPreview] = useState<string | null>(null);
   const [giftCardProofPreview, setGiftCardProofPreview] = useState<string | null>(null);
+  const [showTermsDialog, setShowTermsDialog] = useState(false);
+  const [formDataToSubmit, setFormDataToSubmit] = useState<FormData | null>(null);
 
   const showSuccessMessages = () => {
     toast({
@@ -51,15 +70,19 @@ export default function DepositPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>, type: 'Crypto Transfer' | 'Gift Card', proofUrl: string | null) => {
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (!user) {
       toast({ title: 'Not Logged In', description: 'You must be logged in to make a deposit.', variant: 'destructive' });
       return;
     }
-
-    const formData = new FormData(e.currentTarget);
+    
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const amountStr = formData.get('amount') as string;
+    const type = form.id === 'crypto-form' ? 'Crypto Transfer' : 'Gift Card';
+    const proofUrl = type === 'Crypto Transfer' ? cryptoProofPreview : giftCardProofPreview;
     
     if (!amountStr || !proofUrl) {
       toast({ title: 'Missing Information', description: 'Please provide an amount and upload proof of payment.', variant: 'destructive' });
@@ -68,15 +91,25 @@ export default function DepositPage() {
     
     const amount = parseFloat(amountStr);
 
+    setFormDataToSubmit({ amount, type, proofUrl });
+    setShowTermsDialog(true);
+  };
+  
+  const proceedWithSubmission = () => {
+    if (!formDataToSubmit || !user) return;
+
     addRequest({
       user,
-      amount,
-      type,
-      proofUrl,
+      amount: formDataToSubmit.amount,
+      type: formDataToSubmit.type,
+      proofUrl: formDataToSubmit.proofUrl,
     });
     
+    setShowTermsDialog(false);
+    setFormDataToSubmit(null);
     showSuccessMessages();
   };
+
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(CRYPTO_ADDRESS);
@@ -101,7 +134,7 @@ export default function DepositPage() {
                 <CardDescription>Deposit using your cryptocurrency wallet.</CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={(e) => handleSubmit(e, 'Crypto Transfer', cryptoProofPreview)} className="space-y-4">
+                <form id="crypto-form" onSubmit={handleFormSubmit} className="space-y-4">
                   <div className="space-y-2">
                     <Label>Our Bitcoin Address</Label>
                     <div className="flex items-center gap-2">
@@ -131,7 +164,7 @@ export default function DepositPage() {
                 <CardDescription>Redeem a gift card to add funds to your account.</CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={(e) => handleSubmit(e, 'Gift Card', giftCardProofPreview)} className="space-y-4">
+                <form id="giftcard-form" onSubmit={handleFormSubmit} className="space-y-4">
                    <div className="space-y-2">
                     <Label htmlFor="giftcard-amount">Amount (USD)</Label>
                     <Input id="giftcard-amount" name="amount" type="number" placeholder="e.g., 50" required />
@@ -151,6 +184,38 @@ export default function DepositPage() {
           </TabsContent>
         </Tabs>
       </main>
+
+      <AlertDialog open={showTermsDialog} onOpenChange={setShowTermsDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Terms and Conditions</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+                <ScrollArea className="max-h-[40vh] pr-6">
+                    <div className="text-sm text-muted-foreground space-y-4">
+                        <ol className="list-decimal list-outside space-y-2 pl-4">
+                            <li>
+                                By purchasing a course from Falence.cc, you acknowledge that you are acquiring a legitimate Career Course (cc) and that no illegal or unauthorized content is provided.
+                            </li>
+                            <li>
+                                All purchases are made with full awareness and consent. We are committed to transparency and will not provide misleading or unlawful services.
+                            </li>
+                            <li>
+                                Please be aware that all sales are final, and refunds are not available once a payment is completed. Any attempt to request a refund may result in appropriate actions, and we reserve the right to enforce such measures.
+                            </li>
+                            <li>
+                                By proceeding with your purchase, you explicitly agree to these terms and conditions.
+                            </li>
+                        </ol>
+                    </div>
+                </ScrollArea>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={proceedWithSubmission}>Agree & Proceed</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
