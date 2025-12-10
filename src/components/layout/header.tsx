@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import { CurrencySwitcher } from '@/components/currency-switcher';
 import { UserNav } from '@/components/user-nav';
@@ -10,21 +11,16 @@ export function Header() {
         <div className="flex items-center space-x-4">
           <Link href="/" className="flex items-center space-x-2">
             <Image
-                src="https://storage.googleapis.com/aifirebase/sme-demo/img-1721868356985.png"
-                alt="Company Logo"
-                width={40}
-                height={40}
-                data-ai-hint="company logo"
-              />
+              src="https://storage.googleapis.com/aifirebase/sme-demo/fcs.png"
+              alt="Company Logo"
+              width={40}
+              height={40}
+              data-ai-hint="company logo"
+            />
           </Link>
         </div>
         
         <div className="flex-1 flex justify-center">
-            <Link href="/" className="transition-colors text-primary hover:text-primary-foreground">
-                <h1 className="font-headline text-3xl font-bold tracking-tighter">
-                Flean Cc Shop
-                </h1>
-            </Link>
         </div>
 
         <div className="flex items-center justify-end space-x-4">
