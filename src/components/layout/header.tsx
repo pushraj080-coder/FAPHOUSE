@@ -22,6 +22,7 @@ export function Header() {
                 data-ai-hint={logo.imageHint}
               />
             )}
+            <span className="font-bold font-science-gothic text-xl">Flean Cc Shop</span>
           </Link>
         </div>
         
