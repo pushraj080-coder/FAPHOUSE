@@ -17,7 +17,6 @@ export function Logo() {
             data-ai-hint={logo.imageHint}
         />
         )}
-       <span className="font-science-gothic text-2xl font-bold uppercase tracking-widest text-primary [text-shadow:_2px_2px_4px_rgba(0,0,0,0.7)] hover:text-primary-foreground transition-colors">Flean Cc Shop</span>
     </Link>
   );
 }
