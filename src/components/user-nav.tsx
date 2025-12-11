@@ -13,23 +13,9 @@ import {
 import { Button } from './ui/button';
 import { useAuth } from '@/hooks/use-auth.tsx';
 import { CreditCard, LogOut, Settings, User as UserIcon, Shield, Bell, ShoppingBag } from 'lucide-react';
-import { useEffect, useState } from 'react';
 
 export function UserNav() {
   const { user, logout } = useAuth();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    // On the server and during initial client render, render a placeholder or nothing
-    // to avoid hydration mismatch. A simple button placeholder is fine.
-    return (
-       <Button variant="outline" disabled>Login</Button>
-    );
-  }
 
   if (!user) {
     return (
