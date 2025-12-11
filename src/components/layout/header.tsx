@@ -2,6 +2,7 @@
 import { CurrencySwitcher } from '@/components/currency-switcher';
 import { UserNav } from '@/components/user-nav';
 import { Logo } from '@/components/logo';
+import Link from 'next/link';
 
 export function Header() {
 
@@ -13,7 +14,9 @@ export function Header() {
         </div>
 
         <div className="flex items-center justify-center flex-1">
-           <span className="font-science-gothic text-2xl font-bold uppercase tracking-widest text-primary [text-shadow:_2px_2px_4px_rgba(0,0,0,0.7)] hover:text-primary-foreground transition-colors">Flean Cc Shop</span>
+           <Link href="/">
+            <span className="font-science-gothic text-2xl font-bold uppercase tracking-widest text-primary [text-shadow:_2px_2px_4px_rgba(0,0,0,0.7)] hover:text-primary-foreground transition-colors">Flean Cc Shop</span>
+           </Link>
         </div>
 
         <div className="flex items-center justify-end space-x-4 flex-1">
