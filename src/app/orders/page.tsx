@@ -12,6 +12,8 @@ import { ArrowLeft, ImageIcon, Download } from 'lucide-react';
 import { useAdminData } from '@/contexts/admin-data-context';
 import Link from 'next/link';
 
+const DOWNLOAD_LINK = "https://drive.google.com/file/d/1Vcs-YjuoHUpZjXOHuELN6uszFd42n5US/view?usp=sharing";
+
 export default function OrdersPage() {
   const { orders, updateOrder } = useAdminData();
   const [isCardOpen, setIsCardOpen] = useState(false);
@@ -97,7 +99,7 @@ export default function OrdersPage() {
           </div>
           <DialogFooter>
             <Button asChild>
-                <Link href="/revealed-link" target='_blank'>
+                <Link href={DOWNLOAD_LINK} target='_blank' rel="noopener noreferrer">
                     <Download className="mr-2 h-4 w-4" />
                     Get Link
                 </Link>

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import Link from 'next/link';
 import { Download } from "lucide-react";
 
-const DOWNLOAD_LINK = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+const DOWNLOAD_LINK = "https://drive.google.com/file/d/1Vcs-YjuoHUpZjXOHuELN6uszFd42n5US/view?usp=sharing";
 
 export default function RevealedLinkPage() {
   return (
