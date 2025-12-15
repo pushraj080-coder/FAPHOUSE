@@ -3,13 +3,14 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import type { Order } from '@/lib/types';
 import { useCurrency } from '@/contexts/currency-context';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ImageIcon } from 'lucide-react';
+import { ArrowLeft, ImageIcon, Download } from 'lucide-react';
 import { useAdminData } from '@/contexts/admin-data-context';
+import Link from 'next/link';
 
 export default function OrdersPage() {
   const { orders, updateOrder } = useAdminData();
@@ -94,6 +95,14 @@ export default function OrdersPage() {
               />
             )}
           </div>
+          <DialogFooter>
+            <Button asChild>
+                <Link href="/revealed-link" target='_blank'>
+                    <Download className="mr-2 h-4 w-4" />
+                    Get Link
+                </Link>
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
