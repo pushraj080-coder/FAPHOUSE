@@ -1,4 +1,5 @@
 
+
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -28,7 +29,7 @@ const UPI_ID = 'example@upi';
 
 type FormData = {
   amount: number;
-  type: 'Crypto Transfer' | 'UPI';
+  type: 'Crypto Transfer' | 'UPI' | 'Flipkart Gift Card';
   proofUrl: string;
 };
 
@@ -39,6 +40,7 @@ export default function DepositPage() {
   const { addRequest } = useAdminData();
   const [cryptoProofPreview, setCryptoProofPreview] = useState<string | null>(null);
   const [upiProofPreview, setUpiProofPreview] = useState<string | null>(null);
+  const [flipkartProofPreview, setFlipkartProofPreview] = useState<string | null>(null);
   const [showTermsDialog, setShowTermsDialog] = useState(false);
   const [formDataToSubmit, setFormDataToSubmit] = useState<FormData | null>(null);
 
@@ -83,8 +85,26 @@ export default function DepositPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const amountStr = formData.get('amount') as string;
-    const type = form.id === 'crypto-form' ? 'Crypto Transfer' : 'UPI';
-    const proofUrl = type === 'Crypto Transfer' ? cryptoProofPreview : upiProofPreview;
+    
+    let type: FormData['type'];
+    let proofUrl: string | null;
+
+    switch(form.id) {
+        case 'crypto-form':
+            type = 'Crypto Transfer';
+            proofUrl = cryptoProofPreview;
+            break;
+        case 'upi-form':
+            type = 'UPI';
+            proofUrl = upiProofPreview;
+            break;
+        case 'flipkart-form':
+            type = 'Flipkart Gift Card';
+            proofUrl = flipkartProofPreview;
+            break;
+        default:
+            return;
+    }
     
     if (!amountStr || !proofUrl) {
       toast({ title: 'Missing Information', description: 'Please provide an amount and upload proof of payment.', variant: 'destructive' });
@@ -125,9 +145,10 @@ export default function DepositPage() {
     <>
       <main className="container mx-auto px-4 py-8 flex justify-center">
         <Tabs defaultValue="crypto" className="w-full max-w-md">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="crypto">Crypto Transfer</TabsTrigger>
-            <TabsTrigger value="upi">Pay with UPI</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="crypto">Crypto</TabsTrigger>
+            <TabsTrigger value="upi">UPI</TabsTrigger>
+            <TabsTrigger value="flipkart">Flipkart</TabsTrigger>
           </TabsList>
           <TabsContent value="crypto">
             <Card>
@@ -147,7 +168,7 @@ export default function DepositPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="crypto-amount">Amount</Label>
+                    <Label htmlFor="crypto-amount">Amount (USD)</Label>
                     <Input id="crypto-amount" name="amount" type="number" placeholder="e.g., 100" required />
                   </div>
                    <div className="space-y-2">
@@ -177,12 +198,36 @@ export default function DepositPage() {
                     </div>
                   </div>
                    <div className="space-y-2">
-                    <Label htmlFor="upi-amount">Amount</Label>
-                    <Input id="upi-amount" name="amount" type="number" placeholder="e.g., 50" required />
+                    <Label htmlFor="upi-amount">Amount (INR)</Label>
+                    <Input id="upi-amount" name="amount" type="number" placeholder="e.g., 5000" required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="upi-proof">Upload your payment proof</Label>
                     <Input id="upi-proof" name="proof" type="file" required className="file:text-foreground" accept="image/*" onChange={(e) => handleFileChange(e, setUpiProofPreview)} />
+                  </div>
+                  <Button type="submit" className="w-full">Submit</Button>
+                </form>
+              </CardContent>
+            </Card>
+          </TabsContent>
+           <TabsContent value="flipkart">
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-science-gothic text-2xl">Flipkart Gift Card</CardTitle>
+                <CardDescription>Redeem a Flipkart gift card for balance.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form id="flipkart-form" onSubmit={handleFormSubmit} className="space-y-4">
+                   <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">Please upload a clear screenshot of the Flipkart Gift Card details (card number and PIN).</p>
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="flipkart-amount">Amount (INR)</Label>
+                    <Input id="flipkart-amount" name="amount" type="number" placeholder="e.g., 1000" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="flipkart-proof">Upload Gift Card Screenshot</Label>
+                    <Input id="flipkart-proof" name="proof" type="file" required className="file:text-foreground" accept="image/*" onChange={(e) => handleFileChange(e, setFlipkartProofPreview)} />
                   </div>
                   <Button type="submit" className="w-full">Submit</Button>
                 </form>

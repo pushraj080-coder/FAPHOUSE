@@ -1,4 +1,5 @@
 
+
 export type User = {
   id: string;
   name: string;
@@ -33,7 +34,7 @@ export type PaymentRequest = {
   id:string;
   user: User;
   amount: number;
-  type: 'Crypto Transfer' | 'UPI';
+  type: 'Crypto Transfer' | 'UPI' | 'Flipkart Gift Card';
   proofUrl: string;
   status: 'pending' | 'approved' | 'rejected';
   date: Date;
