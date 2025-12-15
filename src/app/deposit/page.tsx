@@ -147,7 +147,7 @@ export default function DepositPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="crypto-amount">Amount (USD)</Label>
+                    <Label htmlFor="crypto-amount">Amount</Label>
                     <Input id="crypto-amount" name="amount" type="number" placeholder="e.g., 100" required />
                   </div>
                    <div className="space-y-2">
@@ -177,7 +177,7 @@ export default function DepositPage() {
                     </div>
                   </div>
                    <div className="space-y-2">
-                    <Label htmlFor="upi-amount">Amount (USD)</Label>
+                    <Label htmlFor="upi-amount">Amount</Label>
                     <Input id="upi-amount" name="amount" type="number" placeholder="e.g., 50" required />
                   </div>
                   <div className="space-y-2">
