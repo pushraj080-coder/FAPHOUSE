@@ -2,9 +2,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+import { useEffect, useState } from 'react';
 
 export function Logo() {
-  const logo: ImagePlaceholder | undefined = PlaceHolderImages.find(img => img.id === 'company-logo');
+  const [logo, setLogo] = useState<ImagePlaceholder | undefined>(undefined);
+
+  useEffect(() => {
+    setLogo(PlaceHolderImages.find(img => img.id === 'company-logo'));
+  }, []);
 
   return (
     <Link href="/" className="flex items-center space-x-2">
