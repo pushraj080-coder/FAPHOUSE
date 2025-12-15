@@ -1,3 +1,4 @@
+
 export type User = {
   id: string;
   name: string;
@@ -32,7 +33,7 @@ export type PaymentRequest = {
   id:string;
   user: User;
   amount: number;
-  type: 'Crypto Transfer' | 'Gift Card';
+  type: 'Crypto Transfer' | 'UPI';
   proofUrl: string;
   status: 'pending' | 'approved' | 'rejected';
   date: Date;
@@ -56,3 +57,5 @@ export type Notification = {
   date: Date;
   read: boolean;
 };
+
+    

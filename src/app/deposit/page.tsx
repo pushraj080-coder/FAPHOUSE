@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -23,10 +24,11 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const CRYPTO_ADDRESS = 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh';
+const UPI_ID = 'example@upi';
 
 type FormData = {
   amount: number;
-  type: 'Crypto Transfer' | 'Gift Card';
+  type: 'Crypto Transfer' | 'UPI';
   proofUrl: string;
 };
 
@@ -36,7 +38,7 @@ export default function DepositPage() {
   const { user } = useAuth();
   const { addRequest } = useAdminData();
   const [cryptoProofPreview, setCryptoProofPreview] = useState<string | null>(null);
-  const [giftCardProofPreview, setGiftCardProofPreview] = useState<string | null>(null);
+  const [upiProofPreview, setUpiProofPreview] = useState<string | null>(null);
   const [showTermsDialog, setShowTermsDialog] = useState(false);
   const [formDataToSubmit, setFormDataToSubmit] = useState<FormData | null>(null);
 
@@ -81,8 +83,8 @@ export default function DepositPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const amountStr = formData.get('amount') as string;
-    const type = form.id === 'crypto-form' ? 'Crypto Transfer' : 'Gift Card';
-    const proofUrl = type === 'Crypto Transfer' ? cryptoProofPreview : giftCardProofPreview;
+    const type = form.id === 'crypto-form' ? 'Crypto Transfer' : 'UPI';
+    const proofUrl = type === 'Crypto Transfer' ? cryptoProofPreview : upiProofPreview;
     
     if (!amountStr || !proofUrl) {
       toast({ title: 'Missing Information', description: 'Please provide an amount and upload proof of payment.', variant: 'destructive' });
@@ -111,11 +113,11 @@ export default function DepositPage() {
   };
 
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(CRYPTO_ADDRESS);
+  const copyToClipboard = (textToCopy: string) => {
+    navigator.clipboard.writeText(textToCopy);
     toast({
       title: 'Copied!',
-      description: 'Crypto address copied to clipboard.',
+      description: 'Address copied to clipboard.',
     });
   };
 
@@ -125,7 +127,7 @@ export default function DepositPage() {
         <Tabs defaultValue="crypto" className="w-full max-w-md">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="crypto">Crypto Transfer</TabsTrigger>
-            <TabsTrigger value="giftcard">Pay With Gift Card</TabsTrigger>
+            <TabsTrigger value="upi">Pay with UPI</TabsTrigger>
           </TabsList>
           <TabsContent value="crypto">
             <Card>
@@ -139,7 +141,7 @@ export default function DepositPage() {
                     <Label>Our Bitcoin Address</Label>
                     <div className="flex items-center gap-2">
                       <Input readOnly value={CRYPTO_ADDRESS} />
-                      <Button type="button" size="icon" variant="ghost" onClick={copyToClipboard}>
+                      <Button type="button" size="icon" variant="ghost" onClick={() => copyToClipboard(CRYPTO_ADDRESS)}>
                         <Copy className="h-4 w-4" />
                       </Button>
                     </div>
@@ -157,25 +159,30 @@ export default function DepositPage() {
               </CardContent>
             </Card>
           </TabsContent>
-          <TabsContent value="giftcard">
+          <TabsContent value="upi">
             <Card>
               <CardHeader>
-                <CardTitle className="font-science-gothic text-2xl">Pay With Gift Card</CardTitle>
-                <CardDescription>Redeem a gift card to add funds to your account.</CardDescription>
+                <CardTitle className="font-science-gothic text-2xl">Pay with UPI</CardTitle>
+                <CardDescription>Use any UPI app to send money to our UPI ID.</CardDescription>
               </CardHeader>
               <CardContent>
-                <form id="giftcard-form" onSubmit={handleFormSubmit} className="space-y-4">
+                <form id="upi-form" onSubmit={handleFormSubmit} className="space-y-4">
                    <div className="space-y-2">
-                    <Label htmlFor="giftcard-amount">Amount (USD)</Label>
-                    <Input id="giftcard-amount" name="amount" type="number" placeholder="e.g., 50" required />
+                    <Label>Our UPI ID</Label>
+                     <div className="flex items-center gap-2">
+                      <Input readOnly value={UPI_ID} />
+                      <Button type="button" size="icon" variant="ghost" onClick={() => copyToClipboard(UPI_ID)}>
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="upi-amount">Amount (USD)</Label>
+                    <Input id="upi-amount" name="amount" type="number" placeholder="e.g., 50" required />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="giftcard-code">Gift Card Code</Label>
-                    <Input id="giftcard-code" name="code" placeholder="Enter your gift card code" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="giftcard-proof">Upload your payment proof</Label>
-                    <Input id="giftcard-proof" name="proof" type="file" required className="file:text-foreground" accept="image/*" onChange={(e) => handleFileChange(e, setGiftCardProofPreview)} />
+                    <Label htmlFor="upi-proof">Upload your payment proof</Label>
+                    <Input id="upi-proof" name="proof" type="file" required className="file:text-foreground" accept="image/*" onChange={(e) => handleFileChange(e, setUpiProofPreview)} />
                   </div>
                   <Button type="submit" className="w-full">Submit</Button>
                 </form>
@@ -219,3 +226,5 @@ export default function DepositPage() {
     </>
   );
 }
+
+    
