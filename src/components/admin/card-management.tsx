@@ -151,15 +151,15 @@ export function CardManagement() {
                             </p>
                             <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF</p>
                         </div>
+                         <Input
+                            id="dropzone-file"
+                            type="file"
+                            className="hidden"
+                            accept="image/*"
+                            onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
+                        />
                     </Label>
                 )}
-                <Input
-                    id="dropzone-file"
-                    type="file"
-                    className="sr-only"
-                    accept="image/*"
-                    onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
-                />
             </div>
           </div>
           <Button type="submit" className="w-full">Add Card</Button>
@@ -168,3 +168,5 @@ export function CardManagement() {
     </Card>
   );
 }
+
+    

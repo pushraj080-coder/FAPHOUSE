@@ -251,15 +251,15 @@ export function CardManagementTable() {
                           <span className="font-semibold">Click to upload</span> or drag and drop
                         </p>
                       </div>
+                      <Input
+                        id="dropzone-file-edit"
+                        type="file"
+                        className="hidden"
+                        accept="image/*"
+                        onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
+                      />
                     </Label>
                   )}
-                  <Input
-                    id="dropzone-file-edit"
-                    type="file"
-                    className="sr-only"
-                    accept="image/*"
-                    onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
-                  />
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-4">
@@ -288,3 +288,5 @@ export function CardManagementTable() {
     </>
   );
 }
+
+    
