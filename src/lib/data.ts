@@ -57,11 +57,13 @@ export const mockUsers: User[] = [
   }
 ];
 
-const mockCardsData = getMockCards();
+// This function is now the single source of truth for the initial card set.
+const initialMockCards = getMockCards();
+
 export const mockOrders: Order[] = [
   {
     id: 'order-1',
-    card: mockCardsData[0],
+    card: initialMockCards[0],
     quantity: 1,
     purchasePrice: 135,
     purchaseCurrency: 'USD',
@@ -70,7 +72,7 @@ export const mockOrders: Order[] = [
   },
   {
     id: 'order-2',
-    card: mockCardsData[4],
+    card: initialMockCards[4],
     quantity: 2,
     purchasePrice: 72,
     purchaseCurrency: 'USD',
@@ -94,7 +96,7 @@ export const mockPaymentRequests: PaymentRequest[] = [
     id: 'payment-2',
     user: mockUsers[2],
     amount: 50,
-    type: 'Gift Card',
+    type: 'UPI',
     proofUrl: 'https://picsum.photos/seed/proof2/400/300',
     status: 'pending',
     date: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
@@ -154,3 +156,6 @@ export const conversionRates: ConversionRates = {
     GBP: 0.79,
     JPY: 157.50,
 };
+
+// Export the initial cards separately to be used in the context.
+export { initialMockCards };

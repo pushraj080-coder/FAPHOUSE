@@ -1,5 +1,5 @@
 'use client';
-import { mockPaymentRequests, mockUsers, getMockCards, mockNotifications, mockOrders } from '@/lib/data';
+import { mockPaymentRequests, mockUsers, initialMockCards, mockNotifications, mockOrders } from '@/lib/data';
 import type { PaymentRequest, User, Card, Notification, Order } from '@/lib/types';
 import { createContext, useContext, useState, type ReactNode, useEffect, useCallback, useMemo } from 'react';
 
@@ -31,7 +31,11 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   }
   try {
     const item = window.localStorage.getItem(key);
-    if (item === null) return fallback;
+    if (item === null) {
+      // If nothing is in local storage, set it with the fallback (initial mock data)
+      setInLocalStorage(key, fallback);
+      return fallback;
+    }
     // JSON parser with a reviver to correctly parse date strings
     return JSON.parse(item, (k, v) => {
       if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/.test(v)) {
@@ -68,29 +72,13 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
-    // Load initial data from localStorage or fallback to mock data
+    // Load initial data from localStorage or fallback to mock data from data.ts
+    // The getFromLocalStorage function now handles populating local storage if it's empty
     setUsers(getFromLocalStorage('users', mockUsers));
     setRequests(getFromLocalStorage('paymentRequests', mockPaymentRequests));
-    setCards(getFromLocalStorage('cards', getMockCards()));
+    setCards(getFromLocalStorage('cards', initialMockCards));
     setNotifications(getFromLocalStorage('notifications', mockNotifications));
     setOrders(getFromLocalStorage('orders', mockOrders));
-
-    // If localStorage is empty, populate it with mock data
-    if (window.localStorage.getItem('users') === null) {
-      setInLocalStorage('users', mockUsers);
-    }
-    if (window.localStorage.getItem('paymentRequests') === null) {
-      setInLocalStorage('paymentRequests', mockPaymentRequests);
-    }
-     if (window.localStorage.getItem('cards') === null) {
-      setInLocalStorage('cards', getMockCards());
-    }
-    if (window.localStorage.getItem('notifications') === null) {
-      setInLocalStorage('notifications', mockNotifications);
-    }
-    if (window.localStorage.getItem('orders') === null) {
-      setInLocalStorage('orders', mockOrders);
-    }
   }, []);
 
   const updateUser = useCallback((updatedUserData: Partial<User> & { id: string }) => {
