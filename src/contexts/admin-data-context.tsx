@@ -1,5 +1,5 @@
 'use client';
-import { mockPaymentRequests, mockUsers, initialMockCards, mockNotifications, mockOrders } from '@/lib/data';
+import { getMockCards, mockPaymentRequests, mockUsers, mockNotifications, mockOrders } from '@/lib/data';
 import type { PaymentRequest, User, Card, Notification, Order } from '@/lib/types';
 import { createContext, useContext, useState, type ReactNode, useEffect, useCallback, useMemo } from 'react';
 
@@ -25,12 +25,19 @@ export type AdminDataContextType = {
 
 const AdminDataContext = createContext<AdminDataContextType | undefined>(undefined);
 
+const initialMockCards = getMockCards();
+
 const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   if (typeof window === 'undefined') {
     return fallback;
   }
   try {
     const item = window.localStorage.getItem(key);
+    // If the key is 'cards', always start with the fresh data from getMockCards() to ensure consistency.
+    if (key === 'cards') {
+        setInLocalStorage('cards', initialMockCards);
+        return initialMockCards as T;
+    }
     if (item === null) {
       // If nothing is in local storage, set it with the fallback (initial mock data)
       setInLocalStorage(key, fallback);
@@ -45,6 +52,11 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
     });
   } catch (error) {
     console.warn(`Error reading ${key} from localStorage`, error);
+    // On error, reset to the default data
+    if (key === 'cards') {
+      setInLocalStorage('cards', initialMockCards);
+      return initialMockCards as T;
+    }
     return fallback;
   }
 };
