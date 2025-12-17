@@ -84,7 +84,7 @@ export const getMockCards: () => Card[] = () => [
      {
         id: 'card-9',
         title: 'Exclusive Card 9',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 62000 Inr Balance Game',
         priceUSD: Math.floor(Math.random() * (90 - 24 + 1)) + 24,
         imageUrl: 'https://images.unsplash.com/photo-1717444308695-cacce29f6991?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGF0YSUyMHN0cmVhbXxlbnwwfHx8fDE3NjUyMzgzNjd8MA&ixlib=rb-4.1.0&q=80&w=1080',
         imageHint: 'data stream',
@@ -94,7 +94,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 10',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
         priceUSD: Math.floor(Math.random() * (90 - 24 + 1)) + 24,
-        imageUrl: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2NTE3NjI3MXww&ixlib=rb-4.1.0&q=80&w=1080',
+        imageUrl: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2NTE3NjI3MXww&ixlib-4.1.0&q=80&w=1080',
         imageHint: 'neural network',
     },
     {
