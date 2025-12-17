@@ -76,7 +76,7 @@ export const getMockCards: () => Card[] = () => [
      {
         id: 'card-8',
         title: 'Exclusive Card 8',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 32000 Inr Balance Game',
         priceUSD: Math.floor(Math.random() * (90 - 24 + 1)) + 24,
         imageUrl: 'https://images.unsplash.com/photo-1659776026024-ab5d7c6b4433?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaXF1aWQlMjBtZXRhbHxlbnwwfHx8fDE3NjUyNTgzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080',
         imageHint: 'liquid metal',
