@@ -44,7 +44,7 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-4',
         title: 'Exclusive Card 4',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 45000 Inr Balance Cc To Upi',
         priceUSD: 68,
         imageUrl: 'https://images.unsplash.com/photo-1653613842789-29acfb850e75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjeWJlcnB1bmslMjBhcnR8ZW58MHx8fHwxNzY1MjkyNjA4fDA&ixlib=rb-4.1.0&q=80&w=1080',
         imageHint: 'cyberpunk art',
