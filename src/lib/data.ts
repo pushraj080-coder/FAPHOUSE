@@ -22,7 +22,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 1',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 120000 Inr Balance Game',
         priceUSD: 135,
-        imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
+        imageUrl: 'https://i.postimg.cc/DSW9dywq',
         imageHint: 'american express card',
     },
     {
@@ -30,7 +30,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 2',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 800000 Inr Balance Game',
         priceUSD: 600,
-        imageUrl: 'https://i.postimg.cc/HjV9LJZs/amex-card.jpg',
+        imageUrl: 'https://i.postimg.cc/HjV9LJZs',
         imageHint: 'american express card',
     },
     {
@@ -62,7 +62,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 6',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 335000 Inr Balance Giftcard',
         priceUSD: 800,
-        imageUrl: 'https://i.postimg.cc/vH48p1fK/mastercard-black.png',
+        imageUrl: 'https://i.postimg.cc/HjV9LJZs',
         imageHint: 'mastercard black',
     },
     {
@@ -266,3 +266,4 @@ export { initialMockCards };
     
 
     
+
