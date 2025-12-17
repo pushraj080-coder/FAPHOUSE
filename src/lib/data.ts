@@ -3,12 +3,21 @@ import { PlaceHolderImages } from './placeholder-images';
 
 const cardImages = PlaceHolderImages.filter(img => img.id.startsWith('card-image-'));
 
-const fixedPrices = [135, 96, 536, 68, 36, 59];
+const fixedPrices = [135, 600, 300, 68, 500, 800];
+const fixedDescriptions = [
+  'A rare and valuable digital asset. Unlocks special privileges and content. 💎 120000 Inr Balance Game',
+  'A rare and valuable digital asset. Unlocks special privileges and content. 💎 800000 inr Balance Game',
+  'A rare and valuable digital asset. Unlocks special privileges and content. 💎 600000 inr Balance Flipkart',
+  'A rare and valuable digital asset. Unlocks special privileges and content.',
+  'A rare and valuable digital asset. Unlocks special privileges and content.',
+  'A rare and valuable digital asset. Unlocks special privileges and content.',
+];
+
 
 export const getMockCards: () => Card[] = () => Array.from({ length: 12 }, (_, i) => ({
   id: `card-${i + 1}`,
-  title: `Exclusive Card #${i + 1}`,
-  description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+  title: `Exclusive Card ${i + 1}`,
+  description: fixedDescriptions[i] || 'A rare and valuable digital asset. Unlocks special privileges and content.',
   priceUSD: i < fixedPrices.length ? fixedPrices[i] : Math.floor(Math.random() * (90 - 24 + 1)) + 24,
   imageUrl: cardImages[i]?.imageUrl || `https://picsum.photos/seed/card${i+1}/600/400`,
   imageHint: cardImages[i]?.imageHint || 'abstract technology',
