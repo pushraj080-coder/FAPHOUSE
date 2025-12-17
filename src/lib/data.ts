@@ -29,7 +29,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 2',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 800000 Inr Balance Game',
         priceUSD: 600,
-        imageUrl: 'https://i.postimg.cc/DSW9dywq/amex-card.jpg',
+        imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
         imageHint: 'american express card',
     },
     {
@@ -176,7 +176,7 @@ export const mockOrders: Order[] = [
     quantity: 2,
     purchasePrice: 72,
     purchaseCurrency: 'USD',
-    date: new-date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
     status: 'new',
   },
 ];
