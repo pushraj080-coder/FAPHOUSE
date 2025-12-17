@@ -21,8 +21,8 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 1',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 120000 Inr Balance Game',
         priceUSD: 135,
-        imageUrl: 'https://i.postimg.cc/13GZr2wy/black-card-1.png',
-        imageHint: 'black visa card',
+        imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
+        imageHint: 'american express card',
     },
     {
         id: 'card-2',
@@ -260,3 +260,6 @@ export const conversionRates: ConversionRates = {
 // Export the initial cards separately to be used in the context.
 export { initialMockCards };
 
+
+
+    

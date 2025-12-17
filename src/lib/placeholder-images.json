@@ -9,13 +9,13 @@
     {
       "id": "card-image-1",
       "description": "Abstract card image",
-      "imageUrl": "https://i.postimg.cc/13GZr2wy/black-card-1.png",
-      "imageHint": "black visa card"
+      "imageUrl": "https://i.postimg.cc/s2xXY8v6/amex-card.jpg",
+      "imageHint": "american express card"
     },
     {
       "id": "card-image-2",
       "description": "Geometric card image",
-      "imageUrl": "https://i.postimg.cc/DSW9dywq/amex-card.jpg",
+      "imageUrl": "https://i.postimg.cc/s2xXY8v6/amex-card.jpg",
       "imageHint": "american express card"
     },
     {
