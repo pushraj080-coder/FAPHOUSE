@@ -101,7 +101,7 @@ export function CardManagementTable() {
     }
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
@@ -109,6 +109,18 @@ export function CardManagementTable() {
       handleFileChange(e.dataTransfer.files[0]);
       e.dataTransfer.clearData();
     }
+  };
+  
+  const handleDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
   };
 
   if (!cards || cards.length === 0) {
@@ -208,40 +220,43 @@ export function CardManagementTable() {
               </div>
               <div className="space-y-2">
                 <Label>Card Image</Label>
-                <div
-                  onDrop={handleDrop}
-                  onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
-                  onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
-                  className={cn(
-                    'relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors',
-                    isDragging ? 'border-primary' : 'border-input'
-                  )}
-                >
+                <div className="relative">
                   {imagePreview ? (
-                    <>
-                      <Image src={imagePreview} alt="Image preview" layout="fill" className="object-contain rounded-lg p-2" />
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        className="absolute top-2 right-2 h-6 w-6 z-10"
-                        onClick={() => setImagePreview(null)}
-                      >
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </>
-                  ) : (
-                    <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center">
-                      <UploadCloud className="w-8 h-8 mb-4 text-muted-foreground" />
-                      <p className="mb-2 text-sm text-muted-foreground">
-                        <span className="font-semibold">Click to upload</span> or drag and drop
-                      </p>
+                     <div className="relative w-full h-48 rounded-lg overflow-hidden border">
+                        <Image src={imagePreview} alt="Image preview" layout="fill" className="object-contain" />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute top-2 right-2 h-6 w-6 z-10"
+                          onClick={() => setImagePreview(null)}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
                     </div>
+                  ) : (
+                    <Label
+                      htmlFor="dropzone-file-edit"
+                      onDrop={handleDrop}
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      className={cn(
+                        'flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors',
+                        isDragging ? 'border-primary' : 'border-input'
+                      )}
+                    >
+                      <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center">
+                        <UploadCloud className="w-8 h-8 mb-4 text-muted-foreground" />
+                        <p className="mb-2 text-sm text-muted-foreground">
+                          <span className="font-semibold">Click to upload</span> or drag and drop
+                        </p>
+                      </div>
+                    </Label>
                   )}
                   <Input
                     id="dropzone-file-edit"
                     type="file"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    className="sr-only"
                     accept="image/*"
                     onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
                   />
