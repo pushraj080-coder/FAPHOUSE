@@ -1,5 +1,6 @@
 
 
+
 import type { Card, User, Order, ConversionRates, Currency, PaymentRequest, Notification } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -92,9 +93,9 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-10',
         title: 'Exclusive Card 10',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 56000 Inr Balance Game',
         priceUSD: Math.floor(Math.random() * (90 - 24 + 1)) + 24,
-        imageUrl: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2NTE3NjI3MXww&ixlib-4.1.0&q=80&w=1080',
+        imageUrl: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2NTE3NjI3MXww&ixlib=rb-4.1.0&q=80&w=1080',
         imageHint: 'neural network',
     },
     {
