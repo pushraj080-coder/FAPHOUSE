@@ -52,7 +52,7 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-5',
         title: 'Exclusive Card 5',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 307000 Inr Balance Game',
         priceUSD: 500,
         imageUrl: 'https://i.postimg.cc/HkvFFLhG/amex-gold.jpg',
         imageHint: 'american express gold',
