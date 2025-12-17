@@ -176,7 +176,7 @@ export const mockOrders: Order[] = [
     quantity: 2,
     purchasePrice: 72,
     purchaseCurrency: 'USD',
-    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
+    date: new-date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
     status: 'new',
   },
 ];

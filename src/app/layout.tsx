@@ -11,6 +11,9 @@ import { AdminDataProvider } from '@/contexts/admin-data-context';
 export const metadata: Metadata = {
   title: 'CardTrade',
   description: 'The ultimate marketplace for exclusive cards.',
+  icons: {
+    icon: [],
+  },
 };
 
 export default function RootLayout({
