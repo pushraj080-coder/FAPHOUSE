@@ -1,3 +1,4 @@
+
 import type { Card, User, Order, ConversionRates, Currency, PaymentRequest, Notification } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -5,7 +6,7 @@ const cardImages = PlaceHolderImages.filter(img => img.id.startsWith('card-image
 
 const fixedPrices = [135, 600, 300, 68, 500, 800];
 const fixedDescriptions = [
-  'A rare and valuable digital asset. Unlocks special privileges and content. 💎 120000 Inr Balance Game',
+  'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 120000 Inr Balance Game',
   'A rare and valuable digital asset. Unlocks special privileges and content. 💎 800000 inr Balance Game',
   'A rare and valuable digital asset. Unlocks special privileges and content. 💎 600000 inr Balance Flipkart',
   'A rare and valuable digital asset. Unlocks special privileges and content.',
@@ -18,7 +19,7 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-1',
         title: 'Exclusive Card 1',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 💎 120000 Inr Balance Game',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 120000 Inr Balance Game',
         priceUSD: 135,
         imageUrl: 'https://i.postimg.cc/13GZr2wy/black-card-1.png',
         imageHint: 'black visa card',

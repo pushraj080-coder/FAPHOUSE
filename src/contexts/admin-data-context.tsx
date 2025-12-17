@@ -53,10 +53,7 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   } catch (error) {
     console.warn(`Error reading ${key} from localStorage`, error);
     // On error, reset to the default data
-    if (key === 'cards') {
-      setInLocalStorage('cards', initialMockCards);
-      return initialMockCards as T;
-    }
+    setInLocalStorage(key, fallback);
     return fallback;
   }
 };
