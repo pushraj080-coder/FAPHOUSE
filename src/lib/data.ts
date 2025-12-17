@@ -1,6 +1,7 @@
 
 
 
+
 import type { Card, User, Order, ConversionRates, Currency, PaymentRequest, Notification } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -101,7 +102,7 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-11',
         title: 'Exclusive Card 11',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content.',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 45000 Inr Balance Game',
         priceUSD: Math.floor(Math.random() * (90 - 24 + 1)) + 24,
         imageUrl: 'https://images.unsplash.com/photo-1635957645025-d26009c61aa2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxob2xvZ3JhcGhpYyUyMHRleHR1cmV8ZW58MHx8fHwxNzY1MjUyODEwfDA&ixlib=rb-4.1.0&q=80&w=1080',
         imageHint: 'holographic texture',
