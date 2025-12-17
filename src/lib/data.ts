@@ -28,8 +28,8 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 2',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 800000 Inr Balance Game',
         priceUSD: 600,
-        imageUrl: 'https://i.postimg.cc/8cm2vWfJ/black-card-2.png',
-        imageHint: 'black visa unlimited',
+        imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
+        imageHint: 'american express card',
     },
     {
         id: 'card-3',
