@@ -36,7 +36,7 @@ export const getMockCards: () => Card[] = () => [
     {
         id: 'card-3',
         title: 'Exclusive Card 3',
-        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 💎 600000 inr Balance Flipkart',
+        description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 600000 Inr Balance Flipkart',
         priceUSD: 300,
         imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
         imageHint: 'american express card',
