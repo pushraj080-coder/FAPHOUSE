@@ -33,11 +33,6 @@ const getFromLocalStorage = <T,>(key: string, fallback: T): T => {
   }
   try {
     const item = window.localStorage.getItem(key);
-    // If the key is 'cards', always start with the fresh data from getMockCards() to ensure consistency.
-    if (key === 'cards') {
-        setInLocalStorage('cards', initialMockCards);
-        return initialMockCards as T;
-    }
     if (item === null) {
       // If nothing is in local storage, set it with the fallback (initial mock data)
       setInLocalStorage(key, fallback);
