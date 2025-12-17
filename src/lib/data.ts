@@ -1,3 +1,4 @@
+
 import type { Card, User, Order, ConversionRates, Currency, PaymentRequest, Notification } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -28,7 +29,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 2',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 800000 Inr Balance Game',
         priceUSD: 600,
-        imageUrl: 'https://i.postimg.cc/s2xXY8v6/amex-card.jpg',
+        imageUrl: 'https://i.postimg.cc/DSW9dywq/amex-card.jpg',
         imageHint: 'american express card',
     },
     {
@@ -258,3 +259,4 @@ export const conversionRates: ConversionRates = {
 
 // Export the initial cards separately to be used in the context.
 export { initialMockCards };
+
