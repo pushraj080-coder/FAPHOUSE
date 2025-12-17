@@ -62,7 +62,7 @@ export const getMockCards: () => Card[] = () => [
         title: 'Exclusive Card 6',
         description: 'A rare and valuable digital asset. Unlocks special privileges and content. 🍻 335000 Inr Balance Giftcard',
         priceUSD: 800,
-        imageUrl: 'https://imgshare.cc/pi83a66x',
+        imageUrl: 'https://i.postimg.cc/vH48p1fK/mastercard-black.png',
         imageHint: 'mastercard black',
     },
     {
@@ -266,6 +266,7 @@ export { initialMockCards };
     
 
     
+
 
 
 
